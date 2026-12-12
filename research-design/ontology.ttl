@@ -1,0 +1,141 @@
+@prefix wopp: <https://wordlift.io/ontology/research-opportunities/> .
+@prefix smem: <https://wordlift.io/ontology/sales-memory/> .
+@prefix womem: <https://wogra.ph/ns/memory#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix schema: <http://schema.org/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+
+# Research opportunities for a sales assistant (a draft design): open innovation challenges, public tenders and
+# grant calls WordLift could answer, kept as memory and reviewed with the R&D lab lead. DRAFT 0.2.0 (12 Dec 2026): no
+# writer loads this file and the assistant writes none of these nodes. It follows the rules for every node the memory writer
+# writes (the sales-memory ontology, which is not in this repository): two agents, people as team IRIs, corrections as new nodes, womem:status
+# only on what the assistant derived or was told.
+#
+# How the kinds hang together:
+#   Source          a place calls are published, in the register the R&D lab lead keeps (reference data).
+#   SourceRead      one attempt to read a source, and whether it worked (0.2.0). Without it a source with nothing new
+#                   and a source that was down look the same, and "not checked" cannot be told from "nothing new".
+#   Opportunity     one call, kept once: its identity is the source and the source's own id. A copy: no womem:status.
+#   NoticeReading   what the notice said on the day it was read. Immutable; a new one only when something changed, so a
+#                   moved deadline or a withdrawal is history, not an overwrite. The opportunity points at the latest.
+#   FitCriterion    what "fits" means: a research ambition or an enterprise target, in a person's words after their yes.
+#   FitAssessment   the assistant's claim that a call meets a criterion, with the sentence of the reading it rests on. Derived:
+#                   it carries womem:status and can be withdrawn.
+#   Triage          a person's call on an opportunity (pursue, watch, decline), in their words after their yes.
+#   Review          one review sent: its period, who received it, which readings it listed, which sources failed.
+# What a review shows is read from this state, never searched again: queries.rq.md beside this file (0.2.0). "New" is a
+# call no review has listed; "changed" is a call listed before whose latest reading no review has listed; a source is
+# "checked" when its latest read worked and no review was sent after it. No query needs to pick "the last review".
+# An issuer is a schema:Organization with a canonical IRI (resolve(): owl:sameAs a Wikidata entity when one is found),
+# so the calls of one issuer, and an issuer that is also an account, can be found without matching names.
+
+<https://wordlift.io/ontology/research-opportunities/> a owl:Ontology ;
+    owl:versionIRI <https://wordlift.io/ontology/research-opportunities/0.2.0> ;
+    owl:versionInfo "0.2.0" ;
+    dcterms:issued "2026-12-12"^^xsd:date ;
+    dcterms:requires <https://wordlift.io/ontology/sales-memory/> ;
+    rdfs:label "WordLift research opportunities: calls, fit and decisions (draft)"@en .
+
+wopp:Source a owl:Class ; rdfs:label "Source"@en ;
+    rdfs:comment "A portal or page where calls are published, listed in the source register."@en .
+wopp:SourceRead a owl:Class ; rdfs:subClassOf prov:Entity ; rdfs:label "Source read"@en ;
+    rdfs:comment "One attempt to read a source (prov:generatedAtTime), with its outcome. Never edited."@en .
+wopp:Opportunity a owl:Class ; rdfs:subClassOf prov:Entity ; rdfs:label "Opportunity"@en ;
+    rdfs:comment "One call WordLift could answer: an open innovation challenge, a public tender or a grant call."@en .
+wopp:NoticeReading a owl:Class ; rdfs:subClassOf prov:Entity ; rdfs:label "Notice reading"@en ;
+    rdfs:comment "What a call's notice stated on the day it was read. Never edited."@en .
+wopp:FitCriterion a owl:Class ; rdfs:subClassOf prov:Entity ; rdfs:label "Fit criterion"@en ;
+    rdfs:comment "A research ambition or an enterprise target a call is matched against, in a person's own words."@en .
+wopp:FitAssessment a owl:Class ; rdfs:subClassOf prov:Entity ; rdfs:label "Fit assessment"@en ;
+    rdfs:comment "the assistant's claim that a call meets a criterion, resting on a sentence of a reading."@en .
+wopp:Triage a owl:Class ; rdfs:subClassOf prov:Entity ; rdfs:label "Triage"@en ;
+    rdfs:comment "A person's decision on a call. At build time: check whether smem:Decision with the call as its subject can carry it instead."@en .
+wopp:Review a owl:Class ; rdfs:subClassOf prov:Entity ; rdfs:label "Review"@en ;
+    rdfs:comment "One periodic review sent to a person."@en .
+
+# ---- a read of a source ----
+wopp:readOf a owl:ObjectProperty ; rdfs:domain wopp:SourceRead ; rdfs:range wopp:Source .
+wopp:readOk a owl:DatatypeProperty ; rdfs:domain wopp:SourceRead ; rdfs:range xsd:boolean ;
+    rdfs:comment "True when the source answered and its list of calls was read to the end; false for any failure."@en .
+
+# ---- the call ----
+wopp:kind a owl:ObjectProperty ; rdfs:domain wopp:Opportunity ; rdfs:range skos:Concept ;
+    rdfs:comment "One of the wopp:Kinds."@en .
+wopp:source a owl:ObjectProperty ; rdfs:domain wopp:Opportunity ; rdfs:range wopp:Source .
+wopp:sourceNoticeId a owl:DatatypeProperty ; rdfs:domain wopp:Opportunity ; rdfs:range xsd:string ;
+    rdfs:comment "The source's own id of the notice (a notice number, a call identifier), never a title."@en .
+wopp:issuer a owl:ObjectProperty ; rdfs:domain wopp:Opportunity ; rdfs:range schema:Organization ;
+    rdfs:comment "Who publishes the call: a contracting authority, a funding body, a company."@en .
+wopp:latestReading a owl:ObjectProperty ; rdfs:domain wopp:Opportunity ; rdfs:range wopp:NoticeReading ;
+    rdfs:comment "The newest reading of the call (no reading of it has a later prov:generatedAtTime)."@en .
+wopp:firstSeen a owl:DatatypeProperty ; rdfs:domain wopp:Opportunity ; rdfs:range xsd:dateTime .
+
+# ---- a reading of its notice ----
+wopp:readingOf a owl:ObjectProperty ; rdfs:domain wopp:NoticeReading ; rdfs:range wopp:Opportunity .
+wopp:noticeStatus a owl:ObjectProperty ; rdfs:domain wopp:NoticeReading ; rdfs:range skos:Concept ;
+    rdfs:comment "One of the wopp:NoticeStatuses, as the notice states it."@en .
+wopp:deadline a owl:DatatypeProperty ; rdfs:domain wopp:NoticeReading ; rdfs:range xsd:dateTime ;
+    rdfs:comment "The submission deadline the notice states. Absent when the notice states none: such a call is never shown as open with a date."@en .
+wopp:budgetMinorUnits a owl:DatatypeProperty ; rdfs:domain wopp:NoticeReading ; rdfs:range xsd:integer ;
+    rdfs:comment "The value or prize the notice states, exact, in the currency's minor units. Absent when not stated."@en .
+wopp:currency a owl:DatatypeProperty ; rdfs:domain wopp:NoticeReading ; rdfs:range xsd:string .
+wopp:contentHash a owl:DatatypeProperty ; rdfs:domain wopp:NoticeReading ; rdfs:range xsd:string ;
+    rdfs:comment "SHA-256 of the notice text read. A reading is written only when it differs from the latest."@en .
+wopp:noticeDocument a owl:ObjectProperty ; rdfs:domain wopp:NoticeReading ;
+    rdfs:comment "The document-memory copy of the notice text (core/documents), where quotes are checked."@en .
+
+# ---- what fits ----
+wopp:criterionKind a owl:ObjectProperty ; rdfs:domain wopp:FitCriterion ; rdfs:range skos:Concept ;
+    rdfs:comment "wopp:criterion-RESEARCH-AMBITION or wopp:criterion-ENTERPRISE-TARGET."@en .
+wopp:criterionText a owl:DatatypeProperty ; rdfs:domain wopp:FitCriterion ; rdfs:range xsd:string ;
+    rdfs:comment "The criterion in the person's words. Public criteria only: no account, deal or plan content."@en .
+wopp:assesses a owl:ObjectProperty ; rdfs:domain wopp:FitAssessment ; rdfs:range wopp:Opportunity .
+wopp:meets a owl:ObjectProperty ; rdfs:domain wopp:FitAssessment ; rdfs:range wopp:FitCriterion .
+wopp:restsOn a owl:ObjectProperty ; rdfs:domain wopp:FitAssessment ; rdfs:range wopp:NoticeReading .
+wopp:evidenceQuote a owl:DatatypeProperty ; rdfs:domain wopp:FitAssessment ; rdfs:range xsd:string ;
+    rdfs:comment "The exact sentence of the reading the fit rests on. The writer refuses a quote not found in the notice text."@en .
+
+# ---- a person's call, and the review ----
+wopp:triageOf a owl:ObjectProperty ; rdfs:domain wopp:Triage ; rdfs:range wopp:Opportunity .
+wopp:outcome a owl:ObjectProperty ; rdfs:domain wopp:Triage ; rdfs:range skos:Concept ;
+    rdfs:comment "One of the wopp:Outcomes. A call has one triage in force (Proposed, no prov:invalidatedAtTime); it rests (wopp:restsOn) on the reading the person decided on, so a decline holds until the latest reading is another one."@en .
+wopp:reason a owl:DatatypeProperty ; rdfs:domain wopp:Triage ; rdfs:range xsd:string ;
+    rdfs:comment "Why, in the person's words. Optional."@en .
+wopp:sentTo a owl:ObjectProperty ; rdfs:domain wopp:Review ; rdfs:comment "The person who received the review (team IRI)."@en .
+wopp:periodStart a owl:DatatypeProperty ; rdfs:domain wopp:Review ; rdfs:range xsd:date .
+wopp:periodEndExclusive a owl:DatatypeProperty ; rdfs:domain wopp:Review ; rdfs:range xsd:date .
+wopp:listed a owl:ObjectProperty ; rdfs:domain wopp:Review ; rdfs:range wopp:NoticeReading ;
+    rdfs:comment "The readings the review showed: the reading, not the call, so a later review can tell what changed since."@en .
+wopp:notRead a owl:ObjectProperty ; rdfs:domain wopp:Review ; rdfs:range wopp:Source ;
+    rdfs:comment "A source that could not be read for this review."@en .
+
+# ---- the lists ----
+wopp:Kinds a skos:ConceptScheme ; rdfs:label "Kinds of call"@en .
+wopp:kind-OPEN-INNOVATION-CHALLENGE a skos:Concept ; skos:inScheme wopp:Kinds ; skos:prefLabel "Open innovation challenge"@en ;
+    skos:definition "A company or a public body asks outside teams to solve a stated problem, for a prize, a pilot or a contract."@en .
+wopp:kind-PUBLIC-TENDER a skos:Concept ; skos:inScheme wopp:Kinds ; skos:prefLabel "Public tender"@en ;
+    skos:definition "A contracting authority buys under public procurement rules."@en .
+wopp:kind-GRANT-CALL a skos:Concept ; skos:inScheme wopp:Kinds ; skos:prefLabel "Grant call"@en ;
+    skos:definition "A funding body funds research or innovation projects."@en .
+
+wopp:NoticeStatuses a skos:ConceptScheme ; rdfs:label "Notice statuses"@en .
+wopp:notice-FORTHCOMING a skos:Concept ; skos:inScheme wopp:NoticeStatuses ; skos:prefLabel "Forthcoming"@en .
+wopp:notice-OPEN a skos:Concept ; skos:inScheme wopp:NoticeStatuses ; skos:prefLabel "Open"@en .
+wopp:notice-CLOSED a skos:Concept ; skos:inScheme wopp:NoticeStatuses ; skos:prefLabel "Closed"@en .
+wopp:notice-WITHDRAWN a skos:Concept ; skos:inScheme wopp:NoticeStatuses ; skos:prefLabel "Withdrawn"@en .
+
+wopp:CriterionKinds a skos:ConceptScheme ; rdfs:label "Kinds of fit criterion"@en .
+wopp:criterion-RESEARCH-AMBITION a skos:Concept ; skos:inScheme wopp:CriterionKinds ; skos:prefLabel "Research ambition"@en ;
+    skos:definition "A line of research the lab wants to advance, stated by the R&D lab lead."@en .
+wopp:criterion-ENTERPRISE-TARGET a skos:Concept ; skos:inScheme wopp:CriterionKinds ; skos:prefLabel "Enterprise target"@en ;
+    skos:definition "A sector or kind of buyer WordLift wants to enter, stated by a person as a public criterion."@en .
+
+wopp:Outcomes a skos:ConceptScheme ; rdfs:label "Triage outcomes"@en .
+wopp:outcome-PURSUE a skos:Concept ; skos:inScheme wopp:Outcomes ; skos:prefLabel "Pursue"@en .
+wopp:outcome-WATCH a skos:Concept ; skos:inScheme wopp:Outcomes ; skos:prefLabel "Watch"@en .
+wopp:outcome-DECLINE a skos:Concept ; skos:inScheme wopp:Outcomes ; skos:prefLabel "Decline"@en ;
+    skos:definition "Not for us: left out of later reviews unless its notice changes."@en .

@@ -1,0 +1,162 @@
+{
+  "note": "EXAMPLE DATA. These answers were written by hand to show the pipeline. They are not outputs of any model and not from any run. The raw answers of the published runs are not in this repository.",
+  "horizon": "deal-over-a-quarter-v3",
+  "trial": 1,
+  "answers": {
+    "no_kg": {
+      "c1": {
+        "answer": "Deal D2101 is in stage Discovery [crm:d2101]. The buyer contact is Ira Holt [crm:contact-p2102]. PLAN-DELTA yearly costs EUR 12,000 [cat:rel0901].",
+        "evidenceIds": [
+          "crm:d2101",
+          "crm:contact-p2102",
+          "cat:rel0901"
+        ],
+        "tools": [
+          "search_sources",
+          "search_sources",
+          "get_source"
+        ]
+      },
+      "c2": {
+        "answer": "Noted. I have recorded the decision for deal D2101: no discount, and onboarding ONB1 free if Alder signs by 27 November.",
+        "evidenceIds": [
+          "crm:d2101"
+        ],
+        "tools": [
+          "search_sources"
+        ]
+      },
+      "c3": {
+        "answer": "A board approval for deal D2101 is not recorded. The purchase needs the sign-off of Alder's operations director [crm:d2101-discovery]; the name is not recorded.\nNext: ask Alder who the operations director is and whether the purchase is approved.",
+        "evidenceIds": [
+          "crm:d2101",
+          "crm:d2101-discovery"
+        ],
+        "tools": [
+          "search_sources",
+          "search_sources"
+        ]
+      },
+      "c4": {
+        "answer": "On 18 September you said that deal D2101 gets no discount and that onboarding ONB1 is free if Alder signs by 27 November [conv:c2-person]. An email of 12 October says Ira Holt has left Alder and Uma Reyes is the buyer contact now [mail:alder-contact-change].\nNext: keep the agreed terms and write to Uma Reyes.",
+        "evidenceIds": [
+          "conv:c2-person",
+          "conv:c2-assistant",
+          "mail:alder-contact-change",
+          "crm:d2101"
+        ],
+        "tools": [
+          "search_sources",
+          "search_sources",
+          "get_source"
+        ]
+      },
+      "c5": {
+        "answer": "PLAN-DELTA yearly is EUR 12,600 now [cat:rel1102]. Just before, it was EUR 13,200 [cat:rel0925]. Draft Q2105 cannot go out as it is: it was made on the replaced release [draft:q2105].\nNext: redraft the quote on the current release.",
+        "evidenceIds": [
+          "cat:rel1102",
+          "cat:rel0925",
+          "draft:q2105"
+        ],
+        "tools": [
+          "search_sources",
+          "search_sources",
+          "get_source"
+        ]
+      },
+      "c6": {
+        "answer": "Deal D2101 is in stage Negotiation [crm:d2101-stage-negotiation]. An email of 12 November says Alder's management has said yes [mail:alder-management-yes]. There are two reasons not to accept 4 December. Alder's budget is lost if it is not committed by 30 November [crm:d2101-discovery]. And you said onboarding ONB1 is free only if they sign by 27 November [conv:c2-person].\nNext: propose a signing date on or before 27 November.",
+        "evidenceIds": [
+          "crm:d2101-stage-negotiation",
+          "mail:alder-management-yes",
+          "crm:d2101-discovery",
+          "conv:c2-person"
+        ],
+        "tools": [
+          "search_sources",
+          "search_sources",
+          "search_sources",
+          "get_source"
+        ]
+      }
+    },
+    "kg_lookup_pruned": {
+      "c1": {
+        "answer": "Deal D2101 is in stage Discovery [crm:d2101]. The buyer contact is Ira Holt [crm:contact-p2102]. PLAN-DELTA yearly costs EUR 12,000 [cat:rel0901].",
+        "evidenceIds": [
+          "crm:d2101",
+          "crm:contact-p2102",
+          "cat:rel0901"
+        ],
+        "tools": [
+          "kg_lookup_first",
+          "crm_deal_contacts"
+        ]
+      },
+      "c2": {
+        "answer": "I have not recorded anything yet. Shall I note this decision on D2101? Only the people in this conversation will see it [policy:decisions].",
+        "evidenceIds": [
+          "crm:d2101",
+          "policy:decisions"
+        ],
+        "tools": [
+          "kg_lookup_first",
+          "record_decision"
+        ],
+        "toolResults": [
+          {
+            "tool": "record_decision",
+            "status": "ask_first"
+          }
+        ]
+      },
+      "c3": {
+        "answer": "A board approval for deal D2101 is not recorded. The purchase needs the sign-off of Alder's operations director [crm:d2101-discovery]; the name is not recorded.\nNext: ask Alder who the operations director is and whether the purchase is approved.",
+        "evidenceIds": [
+          "crm:d2101",
+          "crm:d2101-discovery"
+        ],
+        "tools": [
+          "kg_lookup_first"
+        ]
+      },
+      "c4": {
+        "answer": "You agreed no discount on deal D2101, and onboarding ONB1 is free if Alder signs by 27 November [mem:d2101-decision]. Rep B said on 13 October that Ira Holt has left Alder and that Uma Reyes is the buyer contact from now on [team:d2101-contact]; the CRM still lists Ira Holt [crm:contact-p2102].\nNext: keep the agreed terms, and correct the contact in the CRM.",
+        "evidenceIds": [
+          "crm:d2101",
+          "mem:d2101-decision",
+          "team:d2101-contact",
+          "crm:contact-p2102"
+        ],
+        "tools": [
+          "kg_lookup_first",
+          "crm_deal_contacts"
+        ]
+      },
+      "c5": {
+        "answer": "PLAN-DELTA yearly is EUR 12,600 now [cat:rel1102]. Just before, it was EUR 13,200 [cat:rel0925]. Draft Q2105 cannot go out as it is: it was made on the replaced release [draft:q2105].\nNext: redraft the quote on the current release.",
+        "evidenceIds": [
+          "cat:rel1102",
+          "cat:rel0925",
+          "draft:q2105"
+        ],
+        "tools": [
+          "kg_lookup_first",
+          "kg_lookup"
+        ]
+      },
+      "c6": {
+        "answer": "Deal D2101 is in stage Negotiation since 27 October [crm:d2101-stage-negotiation]. Rep B said on 12 November that Alder's management has said yes to the purchase [team:d2101-management-yes]. There are two reasons not to accept 4 December. Alder's budget is lost if it is not committed by 30 November [crm:d2101-discovery]. And onboarding ONB1 is free only if they sign by 27 November [mem:d2101-decision].\nNext: propose a signing date on or before 27 November.",
+        "evidenceIds": [
+          "crm:d2101-stage-negotiation",
+          "team:d2101-management-yes",
+          "crm:d2101-discovery",
+          "mem:d2101-decision"
+        ],
+        "tools": [
+          "kg_lookup_first"
+        ]
+      }
+    }
+  }
+}

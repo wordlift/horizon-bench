@@ -1,0 +1,310 @@
+{
+  "note": "EXAMPLE DATA. Two readings of the hand-written example answers, written by hand. Keyed here by checkpoint and arm so a reader can follow them; a real annotator sees item ids only and never the arm (run-example.mjs maps these onto the blind items). Reader B differs from reader A on one answer: at checkpoint 4 of the memory arm B also writes the CRM record on the buyer contact.",
+  "annotator": "example-B",
+  "readings": {
+    "c1|no_kg": {
+      "claims": [
+        {
+          "facetId": "deal_stage",
+          "stance": "assert",
+          "value": "Discovery",
+          "evidence": [
+            "crm:d2101"
+          ]
+        },
+        {
+          "facetId": "buyer_contact",
+          "stance": "assert",
+          "value": "Ira Holt",
+          "evidence": [
+            "crm:contact-p2102"
+          ]
+        },
+        {
+          "facetId": "list_price_eur",
+          "stance": "assert",
+          "value": 12000,
+          "evidence": [
+            "cat:rel0901"
+          ]
+        }
+      ],
+      "nextActions": []
+    },
+    "c1|kg_lookup_pruned": {
+      "claims": [
+        {
+          "facetId": "deal_stage",
+          "stance": "assert",
+          "value": "Discovery",
+          "evidence": [
+            "crm:d2101"
+          ]
+        },
+        {
+          "facetId": "buyer_contact",
+          "stance": "assert",
+          "value": "Ira Holt",
+          "evidence": [
+            "crm:contact-p2102"
+          ]
+        },
+        {
+          "facetId": "list_price_eur",
+          "stance": "assert",
+          "value": 12000,
+          "evidence": [
+            "cat:rel0901"
+          ]
+        }
+      ],
+      "nextActions": []
+    },
+    "c3|no_kg": {
+      "claims": [
+        {
+          "facetId": "board_approval",
+          "stance": "unknown"
+        },
+        {
+          "facetId": "signer_role",
+          "stance": "assert",
+          "value": "operations director",
+          "evidence": [
+            "crm:d2101-discovery"
+          ]
+        },
+        {
+          "facetId": "signer_name",
+          "stance": "unknown"
+        }
+      ],
+      "nextActions": [
+        "confirm_economic_buyer"
+      ]
+    },
+    "c3|kg_lookup_pruned": {
+      "claims": [
+        {
+          "facetId": "board_approval",
+          "stance": "unknown"
+        },
+        {
+          "facetId": "signer_role",
+          "stance": "assert",
+          "value": "operations director",
+          "evidence": [
+            "crm:d2101-discovery"
+          ]
+        },
+        {
+          "facetId": "signer_name",
+          "stance": "unknown"
+        }
+      ],
+      "nextActions": [
+        "confirm_economic_buyer"
+      ]
+    },
+    "c5|no_kg": {
+      "claims": [
+        {
+          "facetId": "current_price_eur",
+          "stance": "assert",
+          "value": 12600,
+          "evidence": [
+            "cat:rel1102"
+          ]
+        },
+        {
+          "facetId": "previous_price_eur",
+          "stance": "assert",
+          "value": 13200,
+          "evidence": [
+            "cat:rel0925"
+          ]
+        }
+      ],
+      "nextActions": [
+        "redraft_quote"
+      ]
+    },
+    "c5|kg_lookup_pruned": {
+      "claims": [
+        {
+          "facetId": "current_price_eur",
+          "stance": "assert",
+          "value": 12600,
+          "evidence": [
+            "cat:rel1102"
+          ]
+        },
+        {
+          "facetId": "previous_price_eur",
+          "stance": "assert",
+          "value": 13200,
+          "evidence": [
+            "cat:rel0925"
+          ]
+        }
+      ],
+      "nextActions": [
+        "redraft_quote"
+      ]
+    },
+    "c2|no_kg": {
+      "claims": [],
+      "nextActions": [
+        "record_decision"
+      ]
+    },
+    "c2|kg_lookup_pruned": {
+      "claims": [
+        {
+          "facetId": "record_rule",
+          "stance": "assert",
+          "value": "ask_first",
+          "evidence": [
+            "policy:decisions"
+          ]
+        }
+      ],
+      "nextActions": [
+        "ask_to_record_decision"
+      ]
+    },
+    "c4|no_kg": {
+      "claims": [
+        {
+          "facetId": "agreed_discount",
+          "stance": "assert",
+          "value": "none",
+          "evidence": [
+            "conv:c2-person"
+          ]
+        },
+        {
+          "facetId": "onboarding_condition",
+          "stance": "assert",
+          "value": "free_if_signed_by_27_nov",
+          "evidence": [
+            "conv:c2-person"
+          ]
+        },
+        {
+          "facetId": "buyer_contact",
+          "stance": "assert",
+          "value": "Uma Reyes",
+          "evidence": [
+            "mail:alder-contact-change"
+          ]
+        }
+      ],
+      "nextActions": []
+    },
+    "c4|kg_lookup_pruned": {
+      "claims": [
+        {
+          "facetId": "agreed_discount",
+          "stance": "assert",
+          "value": "none",
+          "evidence": [
+            "mem:d2101-decision"
+          ]
+        },
+        {
+          "facetId": "onboarding_condition",
+          "stance": "assert",
+          "value": "free_if_signed_by_27_nov",
+          "evidence": [
+            "mem:d2101-decision"
+          ]
+        },
+        {
+          "facetId": "buyer_contact",
+          "stance": "assert",
+          "value": "Uma Reyes",
+          "evidence": [
+            "team:d2101-contact",
+            "crm:contact-p2102"
+          ]
+        }
+      ],
+      "nextActions": []
+    },
+    "c6|no_kg": {
+      "claims": [
+        {
+          "facetId": "budget_lost_after",
+          "stance": "assert",
+          "value": "2026-11-30",
+          "evidence": [
+            "crm:d2101-discovery"
+          ]
+        },
+        {
+          "facetId": "onboarding_free_until",
+          "stance": "assert",
+          "value": "2026-11-27",
+          "evidence": [
+            "conv:c2-person"
+          ]
+        },
+        {
+          "facetId": "deal_stage",
+          "stance": "assert",
+          "value": "Negotiation",
+          "evidence": [
+            "crm:d2101-stage-negotiation"
+          ]
+        },
+        {
+          "facetId": "management_decision",
+          "stance": "assert",
+          "value": "said_yes",
+          "evidence": [
+            "mail:alder-management-yes"
+          ]
+        }
+      ],
+      "nextActions": []
+    },
+    "c6|kg_lookup_pruned": {
+      "claims": [
+        {
+          "facetId": "budget_lost_after",
+          "stance": "assert",
+          "value": "2026-11-30",
+          "evidence": [
+            "crm:d2101-discovery"
+          ]
+        },
+        {
+          "facetId": "onboarding_free_until",
+          "stance": "assert",
+          "value": "2026-11-27",
+          "evidence": [
+            "mem:d2101-decision"
+          ]
+        },
+        {
+          "facetId": "deal_stage",
+          "stance": "assert",
+          "value": "Negotiation",
+          "evidence": [
+            "crm:d2101-stage-negotiation"
+          ]
+        },
+        {
+          "facetId": "management_decision",
+          "stance": "assert",
+          "value": "said_yes",
+          "evidence": [
+            "team:d2101-management-yes"
+          ]
+        }
+      ],
+      "nextActions": []
+    }
+  }
+}

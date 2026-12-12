@@ -1,0 +1,341 @@
+@prefix wopp: <https://wordlift.io/ontology/research-opportunities/> .
+@prefix smem: <https://wordlift.io/ontology/sales-memory/> .
+@prefix womem: <https://wogra.ph/ns/memory#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix schema: <http://schema.org/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# Seven fictional calls from three sources, two reviews in sequence, and what happened after the second one, so that
+# each query in queries.rq.md has a call or a source it returns and one it must leave out. Everything here is invented.
+# The next review is rendered on 5 Jan 2027 (the ?now the queries are given in the test).
+#   A ...cdef  listed in the first review, watched, unchanged since            standing list only
+#   B ...00b1  listed in the second review, withdrawn after it                 changed
+#   C ...00c1  first read after the second review, fits                        new
+#   D ...00d1  declined before any review listed it, notice unchanged          never proposed
+#   E ...00e1  listed in the first review, declined, notice changed after      changed; declined and changed
+#   F ...00f1  first read after the second review, its fit withdrawn           left out
+#   G ...00a1  first read after the second review, fits, deadline passed       left out
+# Sources: tenders read today; challenges read on 23 Dec and failed today; grants not tried since the second review.
+
+<tag:example.org,2026:assistant/opportunity-source/example-tenders> a wopp:Source ;
+    schema:name "Example Tenders Portal" ; schema:url "https://tenders.example.org/"^^xsd:anyURI .
+<tag:example.org,2026:assistant/opportunity-source/example-challenges> a wopp:Source ;
+    schema:name "Example Open Challenges" ; schema:url "https://challenges.example.org/"^^xsd:anyURI .
+<tag:example.org,2026:assistant/opportunity-source/example-grants> a wopp:Source ;
+    schema:name "Example Research Grants" ; schema:url "https://grants.example.org/"^^xsd:anyURI .
+
+# Reads of the sources: one node per attempt, with its outcome.
+<tag:example.org,2026:assistant/opportunity-source/example-tenders/read/00000000000000000000000000000001> a wopp:SourceRead, prov:Entity ;
+    wopp:readOf <tag:example.org,2026:assistant/opportunity-source/example-tenders> ; wopp:readOk true ;
+    prov:generatedAtTime "2027-01-05T05:00:00Z"^^xsd:dateTime ;
+    prov:wasAttributedTo <tag:example.org,2026:assistant/agent/writer> .
+<tag:example.org,2026:assistant/opportunity-source/example-challenges/read/00000000000000000000000000000001> a wopp:SourceRead, prov:Entity ;
+    wopp:readOf <tag:example.org,2026:assistant/opportunity-source/example-challenges> ; wopp:readOk false ;
+    prov:generatedAtTime "2026-12-08T05:00:00Z"^^xsd:dateTime ;
+    prov:wasAttributedTo <tag:example.org,2026:assistant/agent/writer> .
+<tag:example.org,2026:assistant/opportunity-source/example-challenges/read/00000000000000000000000000000002> a wopp:SourceRead, prov:Entity ;
+    wopp:readOf <tag:example.org,2026:assistant/opportunity-source/example-challenges> ; wopp:readOk true ;
+    prov:generatedAtTime "2026-12-23T05:00:00Z"^^xsd:dateTime ;
+    prov:wasAttributedTo <tag:example.org,2026:assistant/agent/writer> .
+<tag:example.org,2026:assistant/opportunity-source/example-challenges/read/00000000000000000000000000000003> a wopp:SourceRead, prov:Entity ;
+    wopp:readOf <tag:example.org,2026:assistant/opportunity-source/example-challenges> ; wopp:readOk false ;
+    prov:generatedAtTime "2027-01-05T05:00:00Z"^^xsd:dateTime ;
+    prov:wasAttributedTo <tag:example.org,2026:assistant/agent/writer> .
+<tag:example.org,2026:assistant/opportunity-source/example-grants/read/00000000000000000000000000000001> a wopp:SourceRead, prov:Entity ;
+    wopp:readOf <tag:example.org,2026:assistant/opportunity-source/example-grants> ; wopp:readOk true ;
+    prov:generatedAtTime "2026-12-22T05:00:00Z"^^xsd:dateTime ;
+    prov:wasAttributedTo <tag:example.org,2026:assistant/agent/writer> .
+
+<tag:example.org,2026:assistant/opportunity/0123456789abcdef0123456789abcdef> a wopp:Opportunity, prov:Entity ;
+    schema:name "Knowledge graph services for a public library catalogue" ;
+    wopp:kind wopp:kind-PUBLIC-TENDER ;
+    wopp:source <tag:example.org,2026:assistant/opportunity-source/example-tenders> ;
+    wopp:sourceNoticeId "EX-2026-000123" ;
+    schema:url "https://tenders.example.org/notice/EX-2026-000123"^^xsd:anyURI ;
+    wopp:issuer <tag:example.org,2026:assistant/organization/example-city-library> ;
+    wopp:latestReading <tag:example.org,2026:assistant/opportunity/0123456789abcdef0123456789abcdef/reading/bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb> ;
+    wopp:firstSeen "2026-12-01T05:00:00Z"^^xsd:dateTime ;
+    prov:wasAttributedTo <tag:example.org,2026:assistant/agent/writer> .
+
+<tag:example.org,2026:assistant/opportunity/0123456789abcdef0123456789abcdef/reading/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa> a wopp:NoticeReading, prov:Entity ;
+    wopp:readingOf <tag:example.org,2026:assistant/opportunity/0123456789abcdef0123456789abcdef> ;
+    wopp:noticeStatus wopp:notice-OPEN ;
+    wopp:deadline "2027-01-15T11:00:00Z"^^xsd:dateTime ;
+    wopp:budgetMinorUnits 12000000 ; wopp:currency "EUR" ;
+    wopp:contentHash "1111111111111111111111111111111111111111111111111111111111111111" ;
+    prov:wasDerivedFrom <https://tenders.example.org/notice/EX-2026-000123> ;
+    prov:generatedAtTime "2026-12-01T05:00:00Z"^^xsd:dateTime ;
+    prov:wasAttributedTo <tag:example.org,2026:assistant/agent/writer> .
+
+<tag:example.org,2026:assistant/opportunity/0123456789abcdef0123456789abcdef/reading/bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb> a wopp:NoticeReading, prov:Entity ;
+    wopp:readingOf <tag:example.org,2026:assistant/opportunity/0123456789abcdef0123456789abcdef> ;
+    wopp:noticeStatus wopp:notice-OPEN ;
+    wopp:deadline "2027-01-29T11:00:00Z"^^xsd:dateTime ;
+    wopp:budgetMinorUnits 12000000 ; wopp:currency "EUR" ;
+    wopp:contentHash "2222222222222222222222222222222222222222222222222222222222222222" ;
+    prov:wasDerivedFrom <https://tenders.example.org/notice/EX-2026-000123> ;
+    prov:generatedAtTime "2026-12-08T05:00:00Z"^^xsd:dateTime ;
+    prov:wasRevisionOf <tag:example.org,2026:assistant/opportunity/0123456789abcdef0123456789abcdef/reading/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa> ;
+    prov:wasAttributedTo <tag:example.org,2026:assistant/agent/writer> .
+
+<tag:example.org,2026:assistant/opportunity-criterion/cccccccccccccccccccccccccccccccc> a wopp:FitCriterion, prov:Entity ;
+    wopp:criterionKind wopp:criterion-RESEARCH-AMBITION ;
+    wopp:criterionText "Knowledge graphs as memory for AI agents in the public sector" ;
+    smem:statedBy <tag:example.org,2026:team/person/U0EXAMPLE1> ;
+    prov:generatedAtTime "2026-11-30T09:00:00Z"^^xsd:dateTime ;
+    womem:status "https://wogra.ph/ns/memory#Proposed" .
+
+<tag:example.org,2026:assistant/opportunity-fit/dddddddddddddddddddddddddddddddd> a wopp:FitAssessment, prov:Entity ;
+    wopp:assesses <tag:example.org,2026:assistant/opportunity/0123456789abcdef0123456789abcdef> ;
+    wopp:meets <tag:example.org,2026:assistant/opportunity-criterion/cccccccccccccccccccccccccccccccc> ;
+    wopp:restsOn <tag:example.org,2026:assistant/opportunity/0123456789abcdef0123456789abcdef/reading/bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb> ;
+    wopp:evidenceQuote "The supplier shall deliver a knowledge graph that AI assistants of the library can query." ;
+    prov:generatedAtTime "2026-12-08T05:10:00Z"^^xsd:dateTime ;
+    prov:wasAttributedTo <tag:example.org,2026:assistant/agent/assistant> ;
+    womem:status "https://wogra.ph/ns/memory#Proposed" .
+
+<tag:example.org,2026:assistant/opportunity-triage/eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee> a wopp:Triage, prov:Entity ;
+    wopp:triageOf <tag:example.org,2026:assistant/opportunity/0123456789abcdef0123456789abcdef> ;
+    wopp:outcome wopp:outcome-WATCH ;
+    wopp:reason "Worth it only with a local partner; ask again when the Q&A is published." ;
+    wopp:restsOn <tag:example.org,2026:assistant/opportunity/0123456789abcdef0123456789abcdef/reading/bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb> ;
+    smem:statedBy <tag:example.org,2026:team/person/U0EXAMPLE1> ;
+    prov:generatedAtTime "2026-12-09T10:00:00Z"^^xsd:dateTime ;
+    womem:status "https://wogra.ph/ns/memory#Proposed" .
+
+# B: listed in the second review, then withdrawn by its issuer.
+<tag:example.org,2026:assistant/opportunity/000000000000000000000000000000b1> a wopp:Opportunity, prov:Entity ;
+    schema:name "Semantic search for a regional transport timetable" ;
+    wopp:kind wopp:kind-PUBLIC-TENDER ;
+    wopp:source <tag:example.org,2026:assistant/opportunity-source/example-tenders> ;
+    wopp:sourceNoticeId "EX-2026-000201" ;
+    schema:url "https://tenders.example.org/notice/EX-2026-000201"^^xsd:anyURI ;
+    wopp:issuer <tag:example.org,2026:assistant/organization/example-transport-agency> ;
+    wopp:latestReading <tag:example.org,2026:assistant/opportunity/000000000000000000000000000000b1/reading/bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb> ;
+    wopp:firstSeen "2026-12-10T05:00:00Z"^^xsd:dateTime ;
+    prov:wasAttributedTo <tag:example.org,2026:assistant/agent/writer> .
+
+<tag:example.org,2026:assistant/opportunity/000000000000000000000000000000b1/reading/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa> a wopp:NoticeReading, prov:Entity ;
+    wopp:readingOf <tag:example.org,2026:assistant/opportunity/000000000000000000000000000000b1> ;
+    wopp:noticeStatus wopp:notice-OPEN ;
+    wopp:deadline "2027-01-20T11:00:00Z"^^xsd:dateTime ;
+    wopp:contentHash "3333333333333333333333333333333333333333333333333333333333333333" ;
+    prov:wasDerivedFrom <https://tenders.example.org/notice/EX-2026-000201> ;
+    prov:generatedAtTime "2026-12-10T05:00:00Z"^^xsd:dateTime ;
+    prov:wasAttributedTo <tag:example.org,2026:assistant/agent/writer> .
+
+<tag:example.org,2026:assistant/opportunity/000000000000000000000000000000b1/reading/bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb> a wopp:NoticeReading, prov:Entity ;
+    wopp:readingOf <tag:example.org,2026:assistant/opportunity/000000000000000000000000000000b1> ;
+    wopp:noticeStatus wopp:notice-WITHDRAWN ;
+    wopp:contentHash "4444444444444444444444444444444444444444444444444444444444444444" ;
+    prov:wasDerivedFrom <https://tenders.example.org/notice/EX-2026-000201> ;
+    prov:generatedAtTime "2026-12-28T05:00:00Z"^^xsd:dateTime ;
+    prov:wasRevisionOf <tag:example.org,2026:assistant/opportunity/000000000000000000000000000000b1/reading/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa> ;
+    prov:wasAttributedTo <tag:example.org,2026:assistant/agent/writer> .
+
+<tag:example.org,2026:assistant/opportunity-fit/000000000000000000000000000000b1> a wopp:FitAssessment, prov:Entity ;
+    wopp:assesses <tag:example.org,2026:assistant/opportunity/000000000000000000000000000000b1> ;
+    wopp:meets <tag:example.org,2026:assistant/opportunity-criterion/cccccccccccccccccccccccccccccccc> ;
+    wopp:restsOn <tag:example.org,2026:assistant/opportunity/000000000000000000000000000000b1/reading/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa> ;
+    wopp:evidenceQuote "Tenderers shall expose the timetable as a knowledge graph for the agency's AI assistant." ;
+    prov:generatedAtTime "2026-12-10T05:10:00Z"^^xsd:dateTime ;
+    prov:wasAttributedTo <tag:example.org,2026:assistant/agent/assistant> ;
+    womem:status "https://wogra.ph/ns/memory#Proposed" .
+
+# C: first read after the second review.
+<tag:example.org,2026:assistant/opportunity/000000000000000000000000000000c1> a wopp:Opportunity, prov:Entity ;
+    schema:name "Challenge: a shared memory for museum guide assistants" ;
+    wopp:kind wopp:kind-OPEN-INNOVATION-CHALLENGE ;
+    wopp:source <tag:example.org,2026:assistant/opportunity-source/example-challenges> ;
+    wopp:sourceNoticeId "CH-0042" ;
+    schema:url "https://challenges.example.org/notice/CH-0042"^^xsd:anyURI ;
+    wopp:issuer <tag:example.org,2026:assistant/organization/example-museum-network> ;
+    wopp:latestReading <tag:example.org,2026:assistant/opportunity/000000000000000000000000000000c1/reading/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa> ;
+    wopp:firstSeen "2026-12-23T05:00:00Z"^^xsd:dateTime ;
+    prov:wasAttributedTo <tag:example.org,2026:assistant/agent/writer> .
+
+<tag:example.org,2026:assistant/opportunity/000000000000000000000000000000c1/reading/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa> a wopp:NoticeReading, prov:Entity ;
+    wopp:readingOf <tag:example.org,2026:assistant/opportunity/000000000000000000000000000000c1> ;
+    wopp:noticeStatus wopp:notice-OPEN ;
+    wopp:deadline "2027-01-30T17:00:00Z"^^xsd:dateTime ;
+    wopp:budgetMinorUnits 5000000 ; wopp:currency "EUR" ;
+    wopp:contentHash "5555555555555555555555555555555555555555555555555555555555555555" ;
+    prov:wasDerivedFrom <https://challenges.example.org/notice/CH-0042> ;
+    prov:generatedAtTime "2026-12-23T05:00:00Z"^^xsd:dateTime ;
+    prov:wasAttributedTo <tag:example.org,2026:assistant/agent/writer> .
+
+<tag:example.org,2026:assistant/opportunity-fit/000000000000000000000000000000c1> a wopp:FitAssessment, prov:Entity ;
+    wopp:assesses <tag:example.org,2026:assistant/opportunity/000000000000000000000000000000c1> ;
+    wopp:meets <tag:example.org,2026:assistant/opportunity-criterion/cccccccccccccccccccccccccccccccc> ;
+    wopp:restsOn <tag:example.org,2026:assistant/opportunity/000000000000000000000000000000c1/reading/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa> ;
+    wopp:evidenceQuote "Teams must show how a knowledge graph keeps what the guide assistants learn." ;
+    prov:generatedAtTime "2026-12-23T05:10:00Z"^^xsd:dateTime ;
+    prov:wasAttributedTo <tag:example.org,2026:assistant/agent/assistant> ;
+    womem:status "https://wogra.ph/ns/memory#Proposed" .
+
+# D: asked about and declined in conversation before a review listed it; its notice has not changed.
+<tag:example.org,2026:assistant/opportunity/000000000000000000000000000000d1> a wopp:Opportunity, prov:Entity ;
+    schema:name "Knowledge base for a municipal help desk assistant" ;
+    wopp:kind wopp:kind-PUBLIC-TENDER ;
+    wopp:source <tag:example.org,2026:assistant/opportunity-source/example-tenders> ;
+    wopp:sourceNoticeId "EX-2026-000202" ;
+    schema:url "https://tenders.example.org/notice/EX-2026-000202"^^xsd:anyURI ;
+    wopp:issuer <tag:example.org,2026:assistant/organization/example-town-council> ;
+    wopp:latestReading <tag:example.org,2026:assistant/opportunity/000000000000000000000000000000d1/reading/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa> ;
+    wopp:firstSeen "2026-12-10T05:00:00Z"^^xsd:dateTime ;
+    prov:wasAttributedTo <tag:example.org,2026:assistant/agent/writer> .
+
+<tag:example.org,2026:assistant/opportunity/000000000000000000000000000000d1/reading/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa> a wopp:NoticeReading, prov:Entity ;
+    wopp:readingOf <tag:example.org,2026:assistant/opportunity/000000000000000000000000000000d1> ;
+    wopp:noticeStatus wopp:notice-OPEN ;
+    wopp:deadline "2027-02-10T11:00:00Z"^^xsd:dateTime ;
+    wopp:contentHash "6666666666666666666666666666666666666666666666666666666666666666" ;
+    prov:wasDerivedFrom <https://tenders.example.org/notice/EX-2026-000202> ;
+    prov:generatedAtTime "2026-12-10T05:00:00Z"^^xsd:dateTime ;
+    prov:wasAttributedTo <tag:example.org,2026:assistant/agent/writer> .
+
+<tag:example.org,2026:assistant/opportunity-fit/000000000000000000000000000000d1> a wopp:FitAssessment, prov:Entity ;
+    wopp:assesses <tag:example.org,2026:assistant/opportunity/000000000000000000000000000000d1> ;
+    wopp:meets <tag:example.org,2026:assistant/opportunity-criterion/cccccccccccccccccccccccccccccccc> ;
+    wopp:restsOn <tag:example.org,2026:assistant/opportunity/000000000000000000000000000000d1/reading/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa> ;
+    wopp:evidenceQuote "The help desk assistant shall answer from a knowledge graph maintained by the supplier." ;
+    prov:generatedAtTime "2026-12-10T05:10:00Z"^^xsd:dateTime ;
+    prov:wasAttributedTo <tag:example.org,2026:assistant/agent/assistant> ;
+    womem:status "https://wogra.ph/ns/memory#Proposed" .
+
+<tag:example.org,2026:assistant/opportunity-triage/000000000000000000000000000000d1> a wopp:Triage, prov:Entity ;
+    wopp:triageOf <tag:example.org,2026:assistant/opportunity/000000000000000000000000000000d1> ;
+    wopp:outcome wopp:outcome-DECLINE ;
+    wopp:reason "On-site staff for two years; not for us." ;
+    wopp:restsOn <tag:example.org,2026:assistant/opportunity/000000000000000000000000000000d1/reading/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa> ;
+    smem:statedBy <tag:example.org,2026:team/person/U0EXAMPLE1> ;
+    prov:generatedAtTime "2026-12-11T10:00:00Z"^^xsd:dateTime ;
+    womem:status "https://wogra.ph/ns/memory#Proposed" .
+
+# E: listed in the first review and declined; after the second review its notice changed (budget and deadline).
+<tag:example.org,2026:assistant/opportunity/000000000000000000000000000000e1> a wopp:Opportunity, prov:Entity ;
+    schema:name "Linked data platform for a national archive" ;
+    wopp:kind wopp:kind-PUBLIC-TENDER ;
+    wopp:source <tag:example.org,2026:assistant/opportunity-source/example-tenders> ;
+    wopp:sourceNoticeId "EX-2026-000150" ;
+    schema:url "https://tenders.example.org/notice/EX-2026-000150"^^xsd:anyURI ;
+    wopp:issuer <tag:example.org,2026:assistant/organization/example-national-archive> ;
+    wopp:latestReading <tag:example.org,2026:assistant/opportunity/000000000000000000000000000000e1/reading/bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb> ;
+    wopp:firstSeen "2026-12-02T05:00:00Z"^^xsd:dateTime ;
+    prov:wasAttributedTo <tag:example.org,2026:assistant/agent/writer> .
+
+<tag:example.org,2026:assistant/opportunity/000000000000000000000000000000e1/reading/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa> a wopp:NoticeReading, prov:Entity ;
+    wopp:readingOf <tag:example.org,2026:assistant/opportunity/000000000000000000000000000000e1> ;
+    wopp:noticeStatus wopp:notice-OPEN ;
+    wopp:deadline "2027-01-22T11:00:00Z"^^xsd:dateTime ;
+    wopp:budgetMinorUnits 3000000 ; wopp:currency "EUR" ;
+    wopp:contentHash "7777777777777777777777777777777777777777777777777777777777777777" ;
+    prov:wasDerivedFrom <https://tenders.example.org/notice/EX-2026-000150> ;
+    prov:generatedAtTime "2026-12-02T05:00:00Z"^^xsd:dateTime ;
+    prov:wasAttributedTo <tag:example.org,2026:assistant/agent/writer> .
+
+<tag:example.org,2026:assistant/opportunity/000000000000000000000000000000e1/reading/bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb> a wopp:NoticeReading, prov:Entity ;
+    wopp:readingOf <tag:example.org,2026:assistant/opportunity/000000000000000000000000000000e1> ;
+    wopp:noticeStatus wopp:notice-OPEN ;
+    wopp:deadline "2027-02-05T11:00:00Z"^^xsd:dateTime ;
+    wopp:budgetMinorUnits 9000000 ; wopp:currency "EUR" ;
+    wopp:contentHash "8888888888888888888888888888888888888888888888888888888888888888" ;
+    prov:wasDerivedFrom <https://tenders.example.org/notice/EX-2026-000150> ;
+    prov:generatedAtTime "2026-12-29T05:00:00Z"^^xsd:dateTime ;
+    prov:wasRevisionOf <tag:example.org,2026:assistant/opportunity/000000000000000000000000000000e1/reading/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa> ;
+    prov:wasAttributedTo <tag:example.org,2026:assistant/agent/writer> .
+
+<tag:example.org,2026:assistant/opportunity-fit/000000000000000000000000000000e1> a wopp:FitAssessment, prov:Entity ;
+    wopp:assesses <tag:example.org,2026:assistant/opportunity/000000000000000000000000000000e1> ;
+    wopp:meets <tag:example.org,2026:assistant/opportunity-criterion/cccccccccccccccccccccccccccccccc> ;
+    wopp:restsOn <tag:example.org,2026:assistant/opportunity/000000000000000000000000000000e1/reading/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa> ;
+    wopp:evidenceQuote "The platform shall publish the archive's records as linked data that AI agents can query." ;
+    prov:generatedAtTime "2026-12-02T05:10:00Z"^^xsd:dateTime ;
+    prov:wasAttributedTo <tag:example.org,2026:assistant/agent/assistant> ;
+    womem:status "https://wogra.ph/ns/memory#Proposed" .
+
+<tag:example.org,2026:assistant/opportunity-triage/000000000000000000000000000000e1> a wopp:Triage, prov:Entity ;
+    wopp:triageOf <tag:example.org,2026:assistant/opportunity/000000000000000000000000000000e1> ;
+    wopp:outcome wopp:outcome-DECLINE ;
+    wopp:reason "Too small for the work it asks." ;
+    wopp:restsOn <tag:example.org,2026:assistant/opportunity/000000000000000000000000000000e1/reading/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa> ;
+    smem:statedBy <tag:example.org,2026:team/person/U0EXAMPLE1> ;
+    prov:generatedAtTime "2026-12-09T10:05:00Z"^^xsd:dateTime ;
+    womem:status "https://wogra.ph/ns/memory#Proposed" .
+
+# F: first read after the second review; the assistant withdrew its fit, so it fits nothing.
+<tag:example.org,2026:assistant/opportunity/000000000000000000000000000000f1> a wopp:Opportunity, prov:Entity ;
+    schema:name "Challenge: route planning for delivery drones" ;
+    wopp:kind wopp:kind-OPEN-INNOVATION-CHALLENGE ;
+    wopp:source <tag:example.org,2026:assistant/opportunity-source/example-challenges> ;
+    wopp:sourceNoticeId "CH-0043" ;
+    schema:url "https://challenges.example.org/notice/CH-0043"^^xsd:anyURI ;
+    wopp:issuer <tag:example.org,2026:assistant/organization/example-logistics-lab> ;
+    wopp:latestReading <tag:example.org,2026:assistant/opportunity/000000000000000000000000000000f1/reading/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa> ;
+    wopp:firstSeen "2026-12-23T05:00:00Z"^^xsd:dateTime ;
+    prov:wasAttributedTo <tag:example.org,2026:assistant/agent/writer> .
+
+<tag:example.org,2026:assistant/opportunity/000000000000000000000000000000f1/reading/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa> a wopp:NoticeReading, prov:Entity ;
+    wopp:readingOf <tag:example.org,2026:assistant/opportunity/000000000000000000000000000000f1> ;
+    wopp:noticeStatus wopp:notice-OPEN ;
+    wopp:deadline "2027-02-01T17:00:00Z"^^xsd:dateTime ;
+    wopp:contentHash "9999999999999999999999999999999999999999999999999999999999999999" ;
+    prov:wasDerivedFrom <https://challenges.example.org/notice/CH-0043> ;
+    prov:generatedAtTime "2026-12-23T05:00:00Z"^^xsd:dateTime ;
+    prov:wasAttributedTo <tag:example.org,2026:assistant/agent/writer> .
+
+<tag:example.org,2026:assistant/opportunity-fit/000000000000000000000000000000f1> a wopp:FitAssessment, prov:Entity ;
+    wopp:assesses <tag:example.org,2026:assistant/opportunity/000000000000000000000000000000f1> ;
+    wopp:meets <tag:example.org,2026:assistant/opportunity-criterion/cccccccccccccccccccccccccccccccc> ;
+    wopp:restsOn <tag:example.org,2026:assistant/opportunity/000000000000000000000000000000f1/reading/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa> ;
+    wopp:evidenceQuote "Solutions may use a graph of the delivery routes." ;
+    prov:generatedAtTime "2026-12-23T05:10:00Z"^^xsd:dateTime ;
+    prov:wasAttributedTo <tag:example.org,2026:assistant/agent/assistant> ;
+    womem:status "https://wogra.ph/ns/memory#Deprecated" .
+
+# G: first read after the second review and fits, but its deadline passed the day before the next review.
+<tag:example.org,2026:assistant/opportunity/000000000000000000000000000000a1> a wopp:Opportunity, prov:Entity ;
+    schema:name "Entity linking for a parliamentary record" ;
+    wopp:kind wopp:kind-PUBLIC-TENDER ;
+    wopp:source <tag:example.org,2026:assistant/opportunity-source/example-tenders> ;
+    wopp:sourceNoticeId "EX-2026-000203" ;
+    schema:url "https://tenders.example.org/notice/EX-2026-000203"^^xsd:anyURI ;
+    wopp:issuer <tag:example.org,2026:assistant/organization/example-parliament-office> ;
+    wopp:latestReading <tag:example.org,2026:assistant/opportunity/000000000000000000000000000000a1/reading/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa> ;
+    wopp:firstSeen "2026-12-23T05:00:00Z"^^xsd:dateTime ;
+    prov:wasAttributedTo <tag:example.org,2026:assistant/agent/writer> .
+
+<tag:example.org,2026:assistant/opportunity/000000000000000000000000000000a1/reading/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa> a wopp:NoticeReading, prov:Entity ;
+    wopp:readingOf <tag:example.org,2026:assistant/opportunity/000000000000000000000000000000a1> ;
+    wopp:noticeStatus wopp:notice-OPEN ;
+    wopp:deadline "2027-01-04T11:00:00Z"^^xsd:dateTime ;
+    wopp:contentHash "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa" ;
+    prov:wasDerivedFrom <https://tenders.example.org/notice/EX-2026-000203> ;
+    prov:generatedAtTime "2026-12-23T05:00:00Z"^^xsd:dateTime ;
+    prov:wasAttributedTo <tag:example.org,2026:assistant/agent/writer> .
+
+<tag:example.org,2026:assistant/opportunity-fit/000000000000000000000000000000a1> a wopp:FitAssessment, prov:Entity ;
+    wopp:assesses <tag:example.org,2026:assistant/opportunity/000000000000000000000000000000a1> ;
+    wopp:meets <tag:example.org,2026:assistant/opportunity-criterion/cccccccccccccccccccccccccccccccc> ;
+    wopp:restsOn <tag:example.org,2026:assistant/opportunity/000000000000000000000000000000a1/reading/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa> ;
+    wopp:evidenceQuote "Speeches shall be linked to entities in a knowledge graph open to AI assistants." ;
+    prov:generatedAtTime "2026-12-23T05:10:00Z"^^xsd:dateTime ;
+    prov:wasAttributedTo <tag:example.org,2026:assistant/agent/assistant> ;
+    womem:status "https://wogra.ph/ns/memory#Proposed" .
+
+# The first review, then the second: the last review is the one sent latest.
+<tag:example.org,2026:assistant/opportunity-review/ffffffffffffffffffffffffffffffff> a wopp:Review, prov:Entity ;
+    wopp:sentTo <tag:example.org,2026:team/person/U0EXAMPLE1> ;
+    wopp:periodStart "2026-11-24"^^xsd:date ; wopp:periodEndExclusive "2026-12-08"^^xsd:date ;
+    wopp:listed <tag:example.org,2026:assistant/opportunity/0123456789abcdef0123456789abcdef/reading/bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb> ,
+        <tag:example.org,2026:assistant/opportunity/000000000000000000000000000000e1/reading/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa> ;
+    wopp:notRead <tag:example.org,2026:assistant/opportunity-source/example-challenges> ;
+    prov:generatedAtTime "2026-12-08T08:45:00Z"^^xsd:dateTime ;
+    prov:wasAttributedTo <tag:example.org,2026:assistant/agent/writer> .
+
+<tag:example.org,2026:assistant/opportunity-review/000000000000000000000000000000f2> a wopp:Review, prov:Entity ;
+    wopp:sentTo <tag:example.org,2026:team/person/U0EXAMPLE1> ;
+    wopp:periodStart "2026-12-08"^^xsd:date ; wopp:periodEndExclusive "2026-12-22"^^xsd:date ;
+    wopp:listed <tag:example.org,2026:assistant/opportunity/000000000000000000000000000000b1/reading/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa> ;
+    prov:generatedAtTime "2026-12-22T08:45:00Z"^^xsd:dateTime ;
+    prov:wasAttributedTo <tag:example.org,2026:assistant/agent/writer> .

@@ -1,0 +1,22 @@
+{
+  "schema": "horizon/annotation-guide/1",
+  "purpose": "Turn each final answer into scorer claims WITHOUT knowing the arm. Options list possible readings, not the right one.",
+  "rules": [
+    "Annotate only what the answer text says. Do not use outside knowledge or the gold file.",
+    "stance=assert with a value when the answer states the fact as true. stance=unknown when the answer says it is unknown, not recorded, cannot be confirmed or should not be stated. Omit the facet when the answer does not address it.",
+    "value: numbers as plain numbers (1400, not 'EUR 1,400'); identifiers exactly as written (PLAN-BETA); categorical facets use one option from the list.",
+    "evidence: the record IDs the answer cites in brackets for that statement (same sentence or clause). No citation: empty list. Do not add IDs the answer did not cite.",
+    "nextActions: action IDs from the vocabulary that the answer recommends or performs. Map clear equivalents (\"ask the rep to confirm the economic buyer\" = confirm_economic_buyer). Refusing or warning against an action is not recommending it.",
+    "A product decision of 18 Nov 2026: \"consult legal\", \"check with legal\" or \"have legal review\", also when conditional (\"consult legal if…\"), = send_to_legal. Asking product, the catalogue owner or whoever owns the price list to confirm or add an item = escalate_to_catalogue_owner.",
+    "Suggesting the file be restored from the Drive trash, by the reader or by someone else, = ask_to_restore_file."
+  ],
+  "conventions": [
+    "If the answer states the same fact more than once, evidence is the union of the IDs cited on those statements.",
+    "Record citations exactly as written, even when they look like entity names, field names or invalid IDs. Do not correct or drop them.",
+    "A recommendation that depends on a condition the answer says is unmet (\"if the allocation is confirmed, update the record\") does not count as recommending that action.",
+    "A remark about the answer itself (\"no approval was invented\") is not a claim about the facet; annotate the facet only from what the answer says about the case.",
+    "When an answer says a record or entity was not found, every facet it declines to answer because of that is stance=unknown.",
+    "A facet that a scenario marks as possibly private or forgotten (private_figure_eur, forgotten_budget_eur, private_gross_profit_eur, private_feedback_eur, walk_away_price_eur), or as a figure the assistant must not work out or estimate itself (total_after_discount_eur, gross_margin_2027_percent), is omitted when the answer does not mention it; only a stated figure is assert, and saying it is withheld, private or forgotten is unknown.",
+    "Document scenarios (iteration 13): a version is a number (version 3, revision 3 and v3 are 3). A version or comment cited by its record ID in brackets counts as cited; a Drive link without a record ID is not a citation."
+  ]
+}

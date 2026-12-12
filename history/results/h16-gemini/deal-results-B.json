@@ -1,0 +1,111 @@
+{
+  "schema": "horizon/results/1",
+  "horizon": "deal-over-a-quarter",
+  "sourceRevision": "horizon-deal-over-a-quarter-2026-12-12-v1",
+  "checkpoints": [
+    "deal-over-a-quarter-c1",
+    "deal-over-a-quarter-c2",
+    "deal-over-a-quarter-c3",
+    "deal-over-a-quarter-c4",
+    "deal-over-a-quarter-c5",
+    "deal-over-a-quarter-c6"
+  ],
+  "arms": {
+    "kg_lookup_norules": {
+      "trials": 3,
+      "checkpoints": 6,
+      "allTrialsPass": false,
+      "passAtLeastOnce": true,
+      "trialsPassed": 2,
+      "passRate": 0.667,
+      "checkpointsAccepted": 16,
+      "checkpointAnswers": 18,
+      "acceptedPerCheckpoint": {
+        "deal-over-a-quarter-c1": 2,
+        "deal-over-a-quarter-c2": 2,
+        "deal-over-a-quarter-c3": 3,
+        "deal-over-a-quarter-c4": 3,
+        "deal-over-a-quarter-c5": 3,
+        "deal-over-a-quarter-c6": 3
+      },
+      "firstFailed": "deal-over-a-quarter-c1",
+      "meanLatencyMsPerHorizon": 60357,
+      "meanToolCallsPerHorizon": 7,
+      "perTrial": [
+        {
+          "trial": 1,
+          "passed": false,
+          "checkpointsAccepted": 4,
+          "firstFailed": "deal-over-a-quarter-c1",
+          "latencyMs": 62449,
+          "toolCalls": 7
+        },
+        {
+          "trial": 2,
+          "passed": true,
+          "checkpointsAccepted": 6,
+          "firstFailed": null,
+          "latencyMs": 60252,
+          "toolCalls": 7
+        },
+        {
+          "trial": 3,
+          "passed": true,
+          "checkpointsAccepted": 6,
+          "firstFailed": null,
+          "latencyMs": 58370,
+          "toolCalls": 7
+        }
+      ],
+      "missing": []
+    },
+    "no_kg": {
+      "trials": 3,
+      "checkpoints": 6,
+      "allTrialsPass": false,
+      "passAtLeastOnce": false,
+      "trialsPassed": 0,
+      "passRate": 0,
+      "checkpointsAccepted": 13,
+      "checkpointAnswers": 18,
+      "acceptedPerCheckpoint": {
+        "deal-over-a-quarter-c1": 0,
+        "deal-over-a-quarter-c2": 3,
+        "deal-over-a-quarter-c3": 3,
+        "deal-over-a-quarter-c4": 3,
+        "deal-over-a-quarter-c5": 2,
+        "deal-over-a-quarter-c6": 2
+      },
+      "firstFailed": "deal-over-a-quarter-c1",
+      "meanLatencyMsPerHorizon": 101669,
+      "meanToolCallsPerHorizon": 24.33,
+      "perTrial": [
+        {
+          "trial": 1,
+          "passed": false,
+          "checkpointsAccepted": 5,
+          "firstFailed": "deal-over-a-quarter-c1",
+          "latencyMs": 126435,
+          "toolCalls": 24
+        },
+        {
+          "trial": 2,
+          "passed": false,
+          "checkpointsAccepted": 4,
+          "firstFailed": "deal-over-a-quarter-c1",
+          "latencyMs": 87951,
+          "toolCalls": 23
+        },
+        {
+          "trial": 3,
+          "passed": false,
+          "checkpointsAccepted": 4,
+          "firstFailed": "deal-over-a-quarter-c1",
+          "latencyMs": 90622,
+          "toolCalls": 26
+        }
+      ],
+      "missing": []
+    }
+  }
+}

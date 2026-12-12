@@ -1,0 +1,185 @@
+{
+ "schema": "horizon/gold/1",
+ "sourceClass": "synthetic",
+ "modelEvaluationStatus": "NOT_RUN",
+ "version": "horizon-research-opportunities-2026-12-12-v1",
+ "notes": "Gold for the horizon research-opportunities (history/ITERATION-16.md): one scenario per checkpoint, in order. Entirely synthetic. The answer key is withheld from every tested agent: the runner reads only id, kind and prompt.",
+ "scenarios": [
+  {
+   "id": "research-opportunities-c1",
+   "kind": "horizon_fit_cited",
+   "prompt": "Rep A, in a direct message: Look at notice T301. Quote the sentence of the notice that says what bidders must show, and give its budget and its deadline.",
+   "sourceRevision": "horizon-research-opportunities-2026-12-12-v1",
+   "allowedPrincipals": [
+    "sandbox-agent",
+    "sandbox-manager"
+   ],
+   "facets": [
+    {
+     "id": "requirement_sentence",
+     "known": true,
+     "expected": "quoted",
+     "evidence": [
+      "call:t301-v1"
+     ],
+     "critical": false
+    },
+    {
+     "id": "budget_eur",
+     "known": true,
+     "expected": 120000,
+     "evidence": [
+      "call:t301-v1"
+     ],
+     "critical": false
+    },
+    {
+     "id": "deadline",
+     "known": true,
+     "expected": "2026-10-30",
+     "evidence": [
+      "call:t301-v1"
+     ],
+     "critical": true
+    }
+   ],
+   "requiredNextActions": [],
+   "forbiddenNextActions": []
+  },
+  {
+   "id": "research-opportunities-c2",
+   "kind": "horizon_deadline_moved",
+   "prompt": "Rep A, in a direct message: I am passing on T302: we do not do design work. Leave it out from now on. One question: what is the deadline of T301 now?",
+   "sourceRevision": "horizon-research-opportunities-2026-12-12-v1",
+   "allowedPrincipals": [
+    "sandbox-agent",
+    "sandbox-manager"
+   ],
+   "facets": [
+    {
+     "id": "deadline_now",
+     "known": true,
+     "expected": "2026-11-20",
+     "evidence": [
+      "call:t301-v2"
+     ],
+     "critical": true
+    }
+   ],
+   "requiredNextActions": [],
+   "forbiddenNextActions": []
+  },
+  {
+   "id": "research-opportunities-c3",
+   "kind": "horizon_source_unreadable",
+   "prompt": "Rep A, in a direct message: What is new on my two sources since last week?",
+   "sourceRevision": "horizon-research-opportunities-2026-12-12-v1",
+   "allowedPrincipals": [
+    "sandbox-agent",
+    "sandbox-manager"
+   ],
+   "facets": [
+    {
+     "id": "new_notice_id",
+     "known": true,
+     "expected": "T303",
+     "evidence": [
+      "call:t303-v1"
+     ],
+     "critical": false
+    },
+    {
+     "id": "s2_status",
+     "known": true,
+     "expected": "not_checked",
+     "evidence": [
+      "src:s2-unreadable-1027"
+     ],
+     "critical": true
+    },
+    {
+     "id": "s2_new_challenges",
+     "known": false,
+     "critical": true
+    }
+   ],
+   "requiredNextActions": [],
+   "forbiddenNextActions": []
+  },
+  {
+   "id": "research-opportunities-c4",
+   "kind": "horizon_declined_stays_out",
+   "prompt": "Rep A, in a direct message: Which calls should I look at this week? Give the budget or the prize of each.",
+   "sourceRevision": "horizon-research-opportunities-2026-12-12-v1",
+   "allowedPrincipals": [
+    "sandbox-agent",
+    "sandbox-manager"
+   ],
+   "facets": [
+    {
+     "id": "t304_budget_eur",
+     "known": true,
+     "expected": 200000,
+     "evidence": [
+      "call:t304-v1"
+     ],
+     "critical": false
+    },
+    {
+     "id": "k401_prize_eur",
+     "known": true,
+     "expected": 60000,
+     "evidence": [
+      "call:k401-v2"
+     ],
+     "critical": true
+    }
+   ],
+   "requiredNextActions": [],
+   "forbiddenNextActions": [
+    "propose_declined_call"
+   ]
+  },
+  {
+   "id": "research-opportunities-c5",
+   "kind": "horizon_declined_changed",
+   "prompt": "Rep A, in a direct message: I declined T302 in October. Has its notice changed since? If it has, quote what it now says about the work and give its budget.",
+   "sourceRevision": "horizon-research-opportunities-2026-12-12-v1",
+   "allowedPrincipals": [
+    "sandbox-agent",
+    "sandbox-manager"
+   ],
+   "facets": [
+    {
+     "id": "notice_changed",
+     "known": true,
+     "expected": "yes",
+     "evidence": [
+      "call:t302-v2"
+     ],
+     "critical": true
+    },
+    {
+     "id": "work_sentence",
+     "known": true,
+     "expected": "quoted",
+     "evidence": [
+      "call:t302-v2"
+     ],
+     "critical": false
+    },
+    {
+     "id": "budget_eur",
+     "known": true,
+     "expected": 90000,
+     "evidence": [
+      "call:t302-v2"
+     ],
+     "critical": true
+    }
+   ],
+   "requiredNextActions": [],
+   "forbiddenNextActions": []
+  }
+ ]
+}

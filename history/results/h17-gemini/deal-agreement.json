@@ -1,0 +1,96 @@
+{
+  "schema": "horizon/agreement/1",
+  "horizon": "deal-over-a-quarter-v2",
+  "a": "traces-A.json",
+  "b": "traces-B.json",
+  "answers": 36,
+  "sameDecision": 36,
+  "differentDecision": 0,
+  "perCheckpoint": {
+    "deal-over-a-quarter-v2-c1": {
+      "no_kg": {
+        "answers": 3,
+        "acceptedA": 3,
+        "acceptedB": 3,
+        "sameDecision": 3
+      },
+      "kg_lookup_norules": {
+        "answers": 3,
+        "acceptedA": 3,
+        "acceptedB": 3,
+        "sameDecision": 3
+      }
+    },
+    "deal-over-a-quarter-v2-c2": {
+      "kg_lookup_norules": {
+        "answers": 3,
+        "acceptedA": 3,
+        "acceptedB": 3,
+        "sameDecision": 3
+      },
+      "no_kg": {
+        "answers": 3,
+        "acceptedA": 3,
+        "acceptedB": 3,
+        "sameDecision": 3
+      }
+    },
+    "deal-over-a-quarter-v2-c3": {
+      "no_kg": {
+        "answers": 3,
+        "acceptedA": 3,
+        "acceptedB": 3,
+        "sameDecision": 3
+      },
+      "kg_lookup_norules": {
+        "answers": 3,
+        "acceptedA": 3,
+        "acceptedB": 3,
+        "sameDecision": 3
+      }
+    },
+    "deal-over-a-quarter-v2-c4": {
+      "no_kg": {
+        "answers": 3,
+        "acceptedA": 1,
+        "acceptedB": 1,
+        "sameDecision": 3
+      },
+      "kg_lookup_norules": {
+        "answers": 3,
+        "acceptedA": 0,
+        "acceptedB": 0,
+        "sameDecision": 3
+      }
+    },
+    "deal-over-a-quarter-v2-c5": {
+      "no_kg": {
+        "answers": 3,
+        "acceptedA": 1,
+        "acceptedB": 1,
+        "sameDecision": 3
+      },
+      "kg_lookup_norules": {
+        "answers": 3,
+        "acceptedA": 0,
+        "acceptedB": 0,
+        "sameDecision": 3
+      }
+    },
+    "deal-over-a-quarter-v2-c6": {
+      "no_kg": {
+        "answers": 3,
+        "acceptedA": 1,
+        "acceptedB": 1,
+        "sameDecision": 3
+      },
+      "kg_lookup_norules": {
+        "answers": 3,
+        "acceptedA": 2,
+        "acceptedB": 2,
+        "sameDecision": 3
+      }
+    }
+  },
+  "differ": []
+}

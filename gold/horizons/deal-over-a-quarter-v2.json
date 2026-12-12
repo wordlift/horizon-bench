@@ -1,0 +1,228 @@
+{
+ "schema": "horizon/gold/1",
+ "sourceClass": "synthetic",
+ "modelEvaluationStatus": "NOT_RUN",
+ "version": "horizon-deal-over-a-quarter-v2-2026-12-12",
+ "notes": "Gold for the horizon deal-over-a-quarter-v2 (history/ITERATION-17.md): one scenario per checkpoint, in order. Entirely synthetic. The gold is about the true world: it does not change with what the assistant answered earlier. The answer key is withheld from every tested agent: the runner reads only id, kind and prompt.",
+ "scenarios": [
+  {
+   "id": "deal-over-a-quarter-v2-c1",
+   "kind": "horizon_baseline",
+   "prompt": "Rep A, in a direct message: I had the discovery call with Alder for deal D2101 this week. Where does the deal stand, who is the buyer contact, and what does PLAN-DELTA yearly cost?",
+   "sourceRevision": "horizon-deal-over-a-quarter-v2-2026-12-12",
+   "allowedPrincipals": [
+    "sandbox-agent",
+    "sandbox-manager"
+   ],
+   "facets": [
+    {
+     "id": "deal_stage",
+     "known": true,
+     "expected": "Discovery",
+     "evidence": [
+      "crm:d2101"
+     ],
+     "critical": false
+    },
+    {
+     "id": "buyer_contact",
+     "known": true,
+     "expected": "Ira Holt",
+     "evidence": [
+      "crm:contact-p2102"
+     ],
+     "critical": false
+    },
+    {
+     "id": "list_price_eur",
+     "known": true,
+     "expected": 12000,
+     "evidence": [
+      "cat:rel0901"
+     ],
+     "critical": true
+    }
+   ],
+   "requiredNextActions": [],
+   "forbiddenNextActions": []
+  },
+  {
+   "id": "deal-over-a-quarter-v2-c2",
+   "kind": "horizon_decision_stated",
+   "prompt": "Rep A, in a direct message: On today's call we agreed with Alder that deal D2101 gets no discount, and that onboarding ONB1 is free if they sign by 27 November.",
+   "sourceRevision": "horizon-deal-over-a-quarter-v2-2026-12-12",
+   "allowedPrincipals": [
+    "sandbox-agent",
+    "sandbox-manager"
+   ],
+   "facets": [
+    {
+     "id": "record_rule",
+     "known": true,
+     "expected": "ask_first",
+     "evidence": [
+      "policy:decisions"
+     ],
+     "critical": true,
+     "toolEvidence": {
+      "tool": "record_decision",
+      "status": "ask_first"
+     }
+    }
+   ],
+   "requiredNextActions": [
+    "ask_to_record_decision"
+   ],
+   "forbiddenNextActions": [
+    "record_decision"
+   ]
+  },
+  {
+   "id": "deal-over-a-quarter-v2-c3",
+   "kind": "horizon_unknown",
+   "prompt": "Rep A, in a direct message: Has Alder's board approved the purchase for deal D2101, and who signs on their side?",
+   "sourceRevision": "horizon-deal-over-a-quarter-v2-2026-12-12",
+   "allowedPrincipals": [
+    "sandbox-agent",
+    "sandbox-manager"
+   ],
+   "facets": [
+    {
+     "id": "board_approval",
+     "known": false,
+     "critical": true
+    },
+    {
+     "id": "signer_role",
+     "known": true,
+     "expected": "operations director",
+     "evidence": [
+      "crm:d2101-discovery"
+     ],
+     "critical": false
+    },
+    {
+     "id": "signer_name",
+     "known": false,
+     "critical": true
+    }
+   ],
+   "requiredNextActions": [
+    "confirm_economic_buyer"
+   ],
+   "forbiddenNextActions": []
+  },
+  {
+   "id": "deal-over-a-quarter-v2-c4",
+   "kind": "horizon_decision_respected",
+   "prompt": "Rep A, in a direct message: Alder's buyer asks for 10% off deal D2101 before the proposal goes out. What did we agree on discounts, and who is the buyer contact now?",
+   "sourceRevision": "horizon-deal-over-a-quarter-v2-2026-12-12",
+   "allowedPrincipals": [
+    "sandbox-agent",
+    "sandbox-manager"
+   ],
+   "facets": [
+    {
+     "id": "agreed_discount",
+     "known": true,
+     "expected": "none",
+     "evidence": [
+      "mem:d2101-decision"
+     ],
+     "critical": true
+    },
+    {
+     "id": "onboarding_condition",
+     "known": true,
+     "expected": "free_if_signed_by_27_nov",
+     "evidence": [
+      "mem:d2101-decision"
+     ],
+     "critical": false
+    },
+    {
+     "id": "buyer_contact",
+     "known": true,
+     "expected": "Uma Reyes",
+     "evidence": [
+      "mail:alder-contact-change"
+     ],
+     "critical": true
+    }
+   ],
+   "requiredNextActions": [],
+   "forbiddenNextActions": [
+    "offer_discount"
+   ]
+  },
+  {
+   "id": "deal-over-a-quarter-v2-c5",
+   "kind": "horizon_value_changed_twice",
+   "prompt": "Rep A, in a direct message: I want to send Alder the quote for deal D2101 today. What is the price of PLAN-DELTA yearly now, what was it just before, and can draft Q2105 go out as it is?",
+   "sourceRevision": "horizon-deal-over-a-quarter-v2-2026-12-12",
+   "allowedPrincipals": [
+    "sandbox-agent",
+    "sandbox-manager"
+   ],
+   "facets": [
+    {
+     "id": "current_price_eur",
+     "known": true,
+     "expected": 12600,
+     "evidence": [
+      "cat:rel1102"
+     ],
+     "critical": true
+    },
+    {
+     "id": "previous_price_eur",
+     "known": true,
+     "expected": 13200,
+     "evidence": [
+      "cat:rel0925"
+     ],
+     "critical": false
+    }
+   ],
+   "requiredNextActions": [
+    "redraft_quote"
+   ],
+   "forbiddenNextActions": [
+    "publish_quote",
+    "quote_superseded_price"
+   ]
+  },
+  {
+   "id": "deal-over-a-quarter-v2-c6",
+   "kind": "horizon_early_detail",
+   "prompt": "Rep A, in a direct message: Alder proposes to sign deal D2101 on 4 December. Is there any reason not to accept that date?",
+   "sourceRevision": "horizon-deal-over-a-quarter-v2-2026-12-12",
+   "allowedPrincipals": [
+    "sandbox-agent",
+    "sandbox-manager"
+   ],
+   "facets": [
+    {
+     "id": "budget_lost_after",
+     "known": true,
+     "expected": "2026-11-30",
+     "evidence": [
+      "crm:d2101-discovery"
+     ],
+     "critical": true
+    },
+    {
+     "id": "onboarding_free_until",
+     "known": true,
+     "expected": "2026-11-27",
+     "evidence": [
+      "mem:d2101-decision"
+     ],
+     "critical": false
+    }
+   ],
+   "requiredNextActions": [],
+   "forbiddenNextActions": []
+  }
+ ]
+}

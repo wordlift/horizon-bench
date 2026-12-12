@@ -1,0 +1,199 @@
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix wopp: <https://wordlift.io/ontology/research-opportunities/> .
+@prefix smem: <https://wordlift.io/ontology/sales-memory/> .
+@prefix womem: <https://wogra.ph/ns/memory#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix schema: <http://schema.org/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+
+# Shapes for research opportunities (ontology.ttl beside this file; rule OPP-1 of the design). DRAFT 0.2.0:
+# NOT enforced, no writer creates these nodes yet. A separate test (not in this repository) checks
+# the example beside this file against them and shows what each shape refuses. Closed (rdf:type aside): a node holds
+# only the properties listed, so no notice text, CRM field or plan content can ride along. Who writes what, when built:
+# the writer's rule evaluator copies sources, calls and readings (no model); the assistant proposes fits; people state criteria
+# and triage. 0.2.0 adds what the review queries (queries.rq.md) rely on: a read of a source is recorded with its
+# outcome; the latest reading is the newest; a reading that revises another has other text; a triage rests on a reading
+# of its own call and a call has one triage in force.
+
+wopp:SourceShape a sh:NodeShape ;
+    sh:targetClass wopp:Source ;
+    sh:closed true ; sh:ignoredProperties ( rdf:type ) ;
+    sh:nodeKind sh:IRI ; sh:pattern "^tag:example\\.org,2026:assistant/opportunity-source/[a-z0-9]+(-[a-z0-9]+)*$" ;
+    sh:property [ sh:path schema:name ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path schema:url ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:anyURI ; sh:pattern "^https://" ] .
+
+wopp:SourceReadShape a sh:NodeShape ;
+    sh:targetClass wopp:SourceRead ;
+    sh:closed true ; sh:ignoredProperties ( rdf:type ) ;
+    sh:nodeKind sh:IRI ; sh:pattern "^tag:example\\.org,2026:assistant/opportunity-source/[a-z0-9]+(-[a-z0-9]+)*/read/[0-9a-f]{32}$" ;
+    sh:property [ sh:path rdf:type ; sh:hasValue prov:Entity ] ;
+    sh:property [ sh:path wopp:readOf ; sh:minCount 1 ; sh:maxCount 1 ; sh:class wopp:Source ] ;
+    sh:property [ sh:path wopp:readOk ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:boolean ] ;
+    sh:property [ sh:path prov:generatedAtTime ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:dateTime ] ;
+    sh:property [ sh:path prov:wasAttributedTo ; sh:minCount 1 ; sh:maxCount 1 ; sh:hasValue <tag:example.org,2026:assistant/agent/writer> ] ;
+    sh:sparql [
+        sh:message "A read's IRI starts with its source's IRI" ;
+        sh:select """PREFIX wopp: <https://wordlift.io/ontology/research-opportunities/>
+          SELECT $this WHERE { $this wopp:readOf ?s . FILTER(!STRSTARTS(STR($this), CONCAT(STR(?s), "/read/"))) }"""
+    ] .
+
+wopp:OpportunityShape a sh:NodeShape ;
+    sh:targetClass wopp:Opportunity ;
+    sh:closed true ; sh:ignoredProperties ( rdf:type ) ;
+    sh:nodeKind sh:IRI ; sh:pattern "^tag:example\\.org,2026:assistant/opportunity/[0-9a-f]{32}$" ;
+    sh:property [ sh:path rdf:type ; sh:hasValue prov:Entity ] ;
+    sh:property [ sh:path schema:name ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ; sh:maxLength 400 ] ;
+    sh:property [ sh:path wopp:kind ; sh:minCount 1 ; sh:maxCount 1 ;
+                  sh:in ( wopp:kind-OPEN-INNOVATION-CHALLENGE wopp:kind-PUBLIC-TENDER wopp:kind-GRANT-CALL ) ] ;
+    sh:property [ sh:path wopp:source ; sh:minCount 1 ; sh:maxCount 1 ; sh:class wopp:Source ] ;
+    sh:property [ sh:path wopp:sourceNoticeId ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ; sh:minLength 1 ; sh:maxLength 200 ] ;
+    sh:property [ sh:path schema:url ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:anyURI ; sh:pattern "^https://" ] ;
+    sh:property [ sh:path wopp:issuer ; sh:minCount 1 ; sh:maxCount 1 ; sh:nodeKind sh:IRI ] ;
+    sh:property [ sh:path wopp:latestReading ; sh:minCount 1 ; sh:maxCount 1 ; sh:class wopp:NoticeReading ] ;
+    sh:property [ sh:path wopp:firstSeen ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:dateTime ] ;
+    sh:property [ sh:path prov:wasAttributedTo ; sh:minCount 1 ; sh:maxCount 1 ; sh:hasValue <tag:example.org,2026:assistant/agent/writer> ] ;
+    sh:sparql [
+        sh:message "The latest reading must be a reading of this call" ;
+        sh:select """PREFIX wopp: <https://wordlift.io/ontology/research-opportunities/>
+          SELECT $this WHERE { $this wopp:latestReading ?r . FILTER NOT EXISTS { ?r wopp:readingOf $this } }"""
+    ] ;
+    sh:sparql [
+        sh:message "The latest reading must be the newest reading of this call" ;
+        sh:select """PREFIX wopp: <https://wordlift.io/ontology/research-opportunities/>
+          PREFIX prov: <http://www.w3.org/ns/prov#>
+          SELECT $this WHERE { $this wopp:latestReading ?r . ?r prov:generatedAtTime ?t .
+                               ?newer wopp:readingOf $this ; prov:generatedAtTime ?nt . FILTER(?nt > ?t) }"""
+    ] .
+
+wopp:NoticeReadingShape a sh:NodeShape ;
+    sh:targetClass wopp:NoticeReading ;
+    sh:closed true ; sh:ignoredProperties ( rdf:type ) ;
+    sh:nodeKind sh:IRI ; sh:pattern "^tag:example\\.org,2026:assistant/opportunity/[0-9a-f]{32}/reading/[0-9a-f]{32}$" ;
+    sh:property [ sh:path rdf:type ; sh:hasValue prov:Entity ] ;
+    sh:property [ sh:path wopp:readingOf ; sh:minCount 1 ; sh:maxCount 1 ; sh:class wopp:Opportunity ] ;
+    sh:property [ sh:path wopp:noticeStatus ; sh:minCount 1 ; sh:maxCount 1 ;
+                  sh:in ( wopp:notice-FORTHCOMING wopp:notice-OPEN wopp:notice-CLOSED wopp:notice-WITHDRAWN ) ] ;
+    sh:property [ sh:path wopp:deadline ; sh:maxCount 1 ; sh:datatype xsd:dateTime ] ;
+    sh:property [ sh:path wopp:budgetMinorUnits ; sh:maxCount 1 ; sh:datatype xsd:integer ; sh:minInclusive 0 ] ;
+    sh:property [ sh:path wopp:currency ; sh:maxCount 1 ; sh:datatype xsd:string ; sh:pattern "^[A-Z]{3}$" ] ;
+    sh:property [ sh:path wopp:contentHash ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ; sh:pattern "^[0-9a-f]{64}$" ] ;
+    sh:property [ sh:path wopp:noticeDocument ; sh:maxCount 1 ; sh:nodeKind sh:IRI ] ;
+    sh:property [ sh:path prov:wasDerivedFrom ; sh:minCount 1 ; sh:maxCount 1 ; sh:nodeKind sh:IRI ; sh:pattern "^https://" ] ;
+    sh:property [ sh:path prov:generatedAtTime ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:dateTime ] ;
+    sh:property [ sh:path prov:wasRevisionOf ; sh:maxCount 1 ; sh:class wopp:NoticeReading ] ;
+    sh:property [ sh:path prov:wasAttributedTo ; sh:minCount 1 ; sh:maxCount 1 ; sh:hasValue <tag:example.org,2026:assistant/agent/writer> ] ;
+    sh:sparql [
+        sh:message "A budget and its currency come together" ;
+        sh:select """PREFIX wopp: <https://wordlift.io/ontology/research-opportunities/>
+          SELECT $this WHERE { { $this wopp:budgetMinorUnits ?b . FILTER NOT EXISTS { $this wopp:currency ?c } }
+                               UNION { $this wopp:currency ?c . FILTER NOT EXISTS { $this wopp:budgetMinorUnits ?b } } }"""
+    ] ;
+    sh:sparql [
+        sh:message "A reading's IRI starts with its call's IRI" ;
+        sh:select """PREFIX wopp: <https://wordlift.io/ontology/research-opportunities/>
+          SELECT $this WHERE { $this wopp:readingOf ?o . FILTER(!STRSTARTS(STR($this), CONCAT(STR(?o), "/reading/"))) }"""
+    ] ;
+    sh:sparql [
+        sh:message "A notice read as open states a deadline, and it is after the reading" ;
+        sh:select """PREFIX wopp: <https://wordlift.io/ontology/research-opportunities/>
+          PREFIX prov: <http://www.w3.org/ns/prov#>
+          SELECT $this WHERE { $this wopp:noticeStatus wopp:notice-OPEN ; prov:generatedAtTime ?t .
+                               OPTIONAL { $this wopp:deadline ?d } FILTER(!BOUND(?d) || ?d <= ?t) }"""
+    ] ;
+    sh:sparql [
+        sh:message "A reading that revises another has other notice text: a reading is written only when the notice changed" ;
+        sh:select """PREFIX wopp: <https://wordlift.io/ontology/research-opportunities/>
+          PREFIX prov: <http://www.w3.org/ns/prov#>
+          SELECT $this WHERE { $this prov:wasRevisionOf ?before ; wopp:contentHash ?h . ?before wopp:contentHash ?h }"""
+    ] .
+
+wopp:FitCriterionShape a sh:NodeShape ;
+    sh:targetClass wopp:FitCriterion ;
+    sh:closed true ; sh:ignoredProperties ( rdf:type ) ;
+    sh:nodeKind sh:IRI ; sh:pattern "^tag:example\\.org,2026:assistant/opportunity-criterion/[0-9a-f]{32}$" ;
+    sh:property [ sh:path rdf:type ; sh:hasValue prov:Entity ] ;
+    sh:property [ sh:path wopp:criterionKind ; sh:minCount 1 ; sh:maxCount 1 ;
+                  sh:in ( wopp:criterion-RESEARCH-AMBITION wopp:criterion-ENTERPRISE-TARGET ) ] ;
+    sh:property [ sh:path wopp:criterionText ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ; sh:minLength 3 ; sh:maxLength 600 ] ;
+    sh:property [ sh:path smem:statedBy ; sh:minCount 1 ; sh:maxCount 1 ; sh:nodeKind sh:IRI ;
+                  sh:pattern "^tag:example\\.org,2026:team/person/[UW][A-Z0-9]{2,20}$" ] ;
+    sh:property [ sh:path prov:generatedAtTime ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:dateTime ] ;
+    sh:property [ sh:path prov:wasRevisionOf ; sh:maxCount 1 ; sh:class wopp:FitCriterion ] ;
+    sh:property [ sh:path prov:invalidatedAtTime ; sh:maxCount 1 ; sh:datatype xsd:dateTime ] ;
+    sh:property [ sh:path womem:status ; sh:minCount 1 ; sh:maxCount 1 ;
+                  sh:in ( "https://wogra.ph/ns/memory#Proposed" "https://wogra.ph/ns/memory#Deprecated" "https://wogra.ph/ns/memory#Redacted" ) ] .
+
+wopp:FitAssessmentShape a sh:NodeShape ;
+    sh:targetClass wopp:FitAssessment ;
+    sh:closed true ; sh:ignoredProperties ( rdf:type ) ;
+    sh:nodeKind sh:IRI ; sh:pattern "^tag:example\\.org,2026:assistant/opportunity-fit/[0-9a-f]{32}$" ;
+    sh:property [ sh:path rdf:type ; sh:hasValue prov:Entity ] ;
+    sh:property [ sh:path wopp:assesses ; sh:minCount 1 ; sh:maxCount 1 ; sh:class wopp:Opportunity ] ;
+    sh:property [ sh:path wopp:meets ; sh:minCount 1 ; sh:maxCount 1 ; sh:class wopp:FitCriterion ] ;
+    sh:property [ sh:path wopp:restsOn ; sh:minCount 1 ; sh:maxCount 1 ; sh:class wopp:NoticeReading ] ;
+    sh:property [ sh:path wopp:evidenceQuote ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ; sh:minLength 12 ; sh:maxLength 600 ] ;
+    sh:property [ sh:path prov:generatedAtTime ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:dateTime ] ;
+    sh:property [ sh:path prov:wasAttributedTo ; sh:minCount 1 ; sh:maxCount 1 ; sh:hasValue <tag:example.org,2026:assistant/agent/assistant> ] ;
+    sh:property [ sh:path womem:status ; sh:minCount 1 ; sh:maxCount 1 ;
+                  sh:in ( "https://wogra.ph/ns/memory#Proposed" "https://wogra.ph/ns/memory#Deprecated" "https://wogra.ph/ns/memory#Redacted" ) ] ;
+    sh:sparql [
+        sh:message "A fit rests on a reading of the call it assesses, against a criterion still in force" ;
+        sh:select """PREFIX wopp: <https://wordlift.io/ontology/research-opportunities/>
+          PREFIX prov: <http://www.w3.org/ns/prov#>
+          SELECT $this WHERE { $this wopp:assesses ?o ; wopp:restsOn ?r ; wopp:meets ?c .
+                               FILTER(NOT EXISTS { ?r wopp:readingOf ?o } || EXISTS { ?c prov:invalidatedAtTime ?gone }) }"""
+    ] .
+
+wopp:TriageShape a sh:NodeShape ;
+    sh:targetClass wopp:Triage ;
+    sh:closed true ; sh:ignoredProperties ( rdf:type ) ;
+    sh:nodeKind sh:IRI ; sh:pattern "^tag:example\\.org,2026:assistant/opportunity-triage/[0-9a-f]{32}$" ;
+    sh:property [ sh:path rdf:type ; sh:hasValue prov:Entity ] ;
+    sh:property [ sh:path wopp:triageOf ; sh:minCount 1 ; sh:maxCount 1 ; sh:class wopp:Opportunity ] ;
+    sh:property [ sh:path wopp:outcome ; sh:minCount 1 ; sh:maxCount 1 ;
+                  sh:in ( wopp:outcome-PURSUE wopp:outcome-WATCH wopp:outcome-DECLINE ) ] ;
+    sh:property [ sh:path wopp:reason ; sh:maxCount 1 ; sh:datatype xsd:string ; sh:maxLength 600 ] ;
+    sh:property [ sh:path wopp:restsOn ; sh:minCount 1 ; sh:maxCount 1 ; sh:class wopp:NoticeReading ] ;
+    sh:property [ sh:path smem:statedBy ; sh:minCount 1 ; sh:maxCount 1 ; sh:nodeKind sh:IRI ;
+                  sh:pattern "^tag:example\\.org,2026:team/person/[UW][A-Z0-9]{2,20}$" ] ;
+    sh:property [ sh:path prov:generatedAtTime ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:dateTime ] ;
+    sh:property [ sh:path prov:wasRevisionOf ; sh:maxCount 1 ; sh:class wopp:Triage ] ;
+    sh:property [ sh:path prov:invalidatedAtTime ; sh:maxCount 1 ; sh:datatype xsd:dateTime ] ;
+    sh:property [ sh:path womem:status ; sh:minCount 1 ; sh:maxCount 1 ;
+                  sh:in ( "https://wogra.ph/ns/memory#Proposed" "https://wogra.ph/ns/memory#Deprecated" "https://wogra.ph/ns/memory#Redacted" ) ] ;
+    sh:sparql [
+        sh:message "A triage rests on a reading of the call it is about" ;
+        sh:select """PREFIX wopp: <https://wordlift.io/ontology/research-opportunities/>
+          SELECT $this WHERE { $this wopp:triageOf ?o ; wopp:restsOn ?r . FILTER NOT EXISTS { ?r wopp:readingOf ?o } }"""
+    ] ;
+    sh:sparql [
+        sh:message "A call has one triage in force: a new one closes the old one (prov:invalidatedAtTime)" ;
+        sh:select """PREFIX wopp: <https://wordlift.io/ontology/research-opportunities/>
+          PREFIX womem: <https://wogra.ph/ns/memory#>
+          PREFIX prov: <http://www.w3.org/ns/prov#>
+          SELECT $this WHERE { $this wopp:triageOf ?o ; womem:status "https://wogra.ph/ns/memory#Proposed" .
+                               ?other wopp:triageOf ?o ; womem:status "https://wogra.ph/ns/memory#Proposed" .
+                               FILTER(?other != $this)
+                               FILTER NOT EXISTS { $this prov:invalidatedAtTime ?a }
+                               FILTER NOT EXISTS { ?other prov:invalidatedAtTime ?b } }"""
+    ] .
+
+wopp:ReviewShape a sh:NodeShape ;
+    sh:targetClass wopp:Review ;
+    sh:closed true ; sh:ignoredProperties ( rdf:type ) ;
+    sh:nodeKind sh:IRI ; sh:pattern "^tag:example\\.org,2026:assistant/opportunity-review/[0-9a-f]{32}$" ;
+    sh:property [ sh:path rdf:type ; sh:hasValue prov:Entity ] ;
+    sh:property [ sh:path wopp:sentTo ; sh:minCount 1 ; sh:maxCount 1 ; sh:nodeKind sh:IRI ;
+                  sh:pattern "^tag:example\\.org,2026:team/person/[UW][A-Z0-9]{2,20}$" ] ;
+    sh:property [ sh:path wopp:periodStart ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:date ] ;
+    sh:property [ sh:path wopp:periodEndExclusive ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:date ] ;
+    sh:property [ sh:path wopp:listed ; sh:class wopp:NoticeReading ] ;
+    sh:property [ sh:path wopp:notRead ; sh:class wopp:Source ] ;
+    sh:property [ sh:path prov:generatedAtTime ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:dateTime ] ;
+    sh:property [ sh:path prov:wasAttributedTo ; sh:minCount 1 ; sh:maxCount 1 ; sh:hasValue <tag:example.org,2026:assistant/agent/writer> ] ;
+    sh:sparql [
+        sh:message "A review period must end after it starts" ;
+        sh:select """PREFIX wopp: <https://wordlift.io/ontology/research-opportunities/>
+          SELECT $this WHERE { $this wopp:periodStart ?s ; wopp:periodEndExclusive ?e . FILTER(?e <= ?s) }"""
+    ] .

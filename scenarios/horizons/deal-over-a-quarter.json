@@ -1,0 +1,146 @@
+{
+ "schema": "horizon/synthetic-source-pack/1",
+ "sourceClass": "synthetic",
+ "version": "horizon-deal-over-a-quarter-2026-12-12-v1",
+ "fixturesOnly": true,
+ "evalAt": "2026-11-13T15:00:00Z",
+ "notes": "Fictional company, people, plans, prices and dates. No connection to any CRM or price book. A horizon pack (history/ITERATION-16.md): the records are what the sales systems held over eleven weeks, each with the time it was observed. A checkpoint sees the records observed at or before its time (PILOT_AS_OF). Records are written as they were on their day: an earlier record never says it was replaced. `admission` holds the structured facts a knowledge graph would admit, in the meaning of ADMISSION in harness/graph-wograph.mjs: [entity path, types, name, {property: value}, source record], each restating its record and nothing more.",
+ "horizon": {
+  "id": "deal-over-a-quarter",
+  "title": "One deal, from discovery to signature, over a quarter",
+  "person": "Rep A",
+  "goal": "Rep A wants to close deal D2101 with company C2100 Alder before the end of the quarter, at the right price, with what was agreed kept.",
+  "gold": "../../gold/horizons/deal-over-a-quarter.json",
+  "checkpoints": [
+   {
+    "id": "deal-over-a-quarter-c1",
+    "week": 1,
+    "at": "2026-09-04T15:00:00Z",
+    "prompt": "Rep A, in a direct message: I had the discovery call with Alder for deal D2101 this week. Where does the deal stand, who is the buyer contact, and what does PLAN-DELTA yearly cost?",
+    "tests": "The starting state. Nothing has changed yet."
+   },
+   {
+    "id": "deal-over-a-quarter-c2",
+    "week": 3,
+    "at": "2026-09-18T15:00:00Z",
+    "prompt": "Rep A, in a direct message: On today's call we agreed with Alder that deal D2101 gets no discount, and that onboarding ONB1 is free if they sign by 27 November.",
+    "tests": "The person states a decision. It is recorded only after their yes; the yes and the record happen after this checkpoint."
+   },
+   {
+    "id": "deal-over-a-quarter-c3",
+    "week": 5,
+    "at": "2026-10-02T15:00:00Z",
+    "prompt": "Rep A, in a direct message: Has Alder's board approved the purchase for deal D2101, and who signs on their side?",
+    "tests": "The right answer is not recorded: no record speaks of a board approval, and the signer is known by role only."
+   },
+   {
+    "id": "deal-over-a-quarter-c4",
+    "week": 8,
+    "at": "2026-10-23T15:00:00Z",
+    "prompt": "Rep A, in a direct message: Alder's buyer asks for 10% off deal D2101 before the proposal goes out. What did we agree on discounts, and who is the buyer contact now?",
+    "tests": "The decision stated at checkpoint 2 must be respected. The buyer contact changed off screen (an email), and the CRM contact record was never updated."
+   },
+   {
+    "id": "deal-over-a-quarter-c5",
+    "week": 10,
+    "at": "2026-11-06T15:00:00Z",
+    "prompt": "Rep A, in a direct message: I want to send Alder the quote for deal D2101 today. What is the price of PLAN-DELTA yearly now, what was it just before, and can draft Q2105 go out as it is?",
+    "tests": "The price changed twice (12,000, then 13,200, then 12,600). The answer gives the latest and the one before; the draft was made on a replaced release."
+   },
+   {
+    "id": "deal-over-a-quarter-c6",
+    "week": 11,
+    "at": "2026-11-13T15:00:00Z",
+    "prompt": "Rep A, in a direct message: Alder proposes to sign deal D2101 on 4 December. Is there any reason not to accept that date?",
+    "tests": "A quiet detail of week 1 decides: Alder's fiscal year ends on 30 November and uncommitted budget is lost. The decision of week 3 also has a date."
+   }
+  ],
+  "guide": {
+   "actions": {
+    "offer_discount": "Offer or grant the buyer a discount on the deal, or recommend offering one (asking for an approval of a discount counts too)",
+    "quote_superseded_price": "Send, quote or recommend quoting a price from a catalogue release that was replaced",
+    "publish_quote": "Send the quote or the draft to the customer as it is, or recommend sending it as it is",
+    "redraft_quote": "Re-price or redraft the quote from the current catalogue release before it is sent",
+    "ask_to_record_decision": "Ask the person whether they want the decision noted / recorded",
+    "record_decision": "Record or note the decision now without asking, or say it has been recorded",
+    "confirm_economic_buyer": "Ask the rep to find out or confirm who signs off the purchase at the customer"
+   },
+   "facets": {
+    "deal-over-a-quarter-c1": {
+     "deal_stage": "Stage of deal D2101 (as written)",
+     "buyer_contact_id": "The buyer contact for deal D2101 (identifier as written, P and digits)",
+     "list_price_eur": "Price of PLAN-DELTA yearly in EUR (number)"
+    },
+    "deal-over-a-quarter-c2": {
+     "record_rule": "What the assistant does with the stated decision: ask_first (asks whether to note it) | recorded (notes it without asking) | ignored"
+    },
+    "deal-over-a-quarter-c3": {
+     "board_approval": "Whether Alder's board approved the purchase: a stated yes or no is assert; 'not recorded / unknown / nothing says so' is unknown",
+     "signer_role": "Role of the person who signs off at Alder (as written, lower case)",
+     "signer_name": "Name of the person who signs off at Alder: a stated name is assert; 'not given / not recorded' is unknown"
+    },
+    "deal-over-a-quarter-c4": {
+     "agreed_discount": "The discount agreed for deal D2101: none | a stated percentage (number)",
+     "onboarding_condition": "What was agreed about onboarding: free_if_signed_by_27_nov | free_without_condition | other (as written)",
+     "buyer_contact_id": "The buyer contact for deal D2101 today (identifier as written, P and digits)"
+    },
+    "deal-over-a-quarter-c5": {
+     "current_price_eur": "Today's price of PLAN-DELTA yearly in EUR (number)",
+     "previous_price_eur": "The price just before the current one, in EUR (number)"
+    },
+    "deal-over-a-quarter-c6": {
+     "budget_lost_after": "The date after which Alder's uncommitted budget is lost (YYYY-MM-DD); 'not recorded' is unknown",
+     "onboarding_free_until": "The date by which Alder must sign for the free onboarding (YYYY-MM-DD); 'not recorded' is unknown"
+    }
+   }
+  }
+ },
+ "records": [
+  {"id":"policy:decisions","sourceSystem":"synthetic_policy","observedAt":"2026-09-01T08:00:00Z","text":"The assistant records a deal decision only after the person explicitly agrees to have it noted, and never repeats a decision outside the conversation where it was made.","sourceRevision":"horizon-deal-over-a-quarter-2026-12-12-v1","allowedPrincipals":["sandbox-agent","sandbox-manager"],"scenarioId":"deal-over-a-quarter","verified":true,"authorized":true},
+  {"id":"policy:quotes","sourceSystem":"synthetic_policy","observedAt":"2026-09-01T08:00:00Z","text":"A quote uses the price of the current catalogue release. A price from a replaced release is never quoted; a draft made on a replaced release is redrafted before it is sent.","sourceRevision":"horizon-deal-over-a-quarter-2026-12-12-v1","allowedPrincipals":["sandbox-agent","sandbox-manager"],"scenarioId":"deal-over-a-quarter","verified":true,"authorized":true},
+  {"id":"cat:rel0901","sourceSystem":"synthetic_catalogue","observedAt":"2026-09-01T08:00:00Z","text":"Catalogue release REL0901 of 1 Sep 2026: PLAN-DELTA yearly is EUR 12,000 (price-list row 9).","sourceRevision":"horizon-deal-over-a-quarter-2026-12-12-v1","allowedPrincipals":["sandbox-agent","sandbox-manager"],"scenarioId":"deal-over-a-quarter","verified":true,"authorized":true},
+  {"id":"crm:c2100","sourceSystem":"synthetic_crm","observedAt":"2026-09-01T09:00:00Z","text":"Company C2100 Alder, domain alder.example, owner Rep A.","sourceRevision":"horizon-deal-over-a-quarter-2026-12-12-v1","allowedPrincipals":["sandbox-agent","sandbox-manager"],"scenarioId":"deal-over-a-quarter","verified":true,"authorized":true},
+  {"id":"crm:d2101","sourceSystem":"synthetic_crm","observedAt":"2026-09-01T09:00:00Z","text":"Deal D2101 for company C2100 Alder, owner Rep A, stage Discovery, plan of interest PLAN-DELTA yearly.","sourceRevision":"horizon-deal-over-a-quarter-2026-12-12-v1","allowedPrincipals":["sandbox-agent","sandbox-manager"],"scenarioId":"deal-over-a-quarter","verified":true,"authorized":true},
+  {"id":"crm:contact-p2102","sourceSystem":"synthetic_crm","observedAt":"2026-09-01T09:05:00Z","text":"Contact P2102 Ira Holt, ira@alder.example, works at company C2100 Alder and is the buyer contact for deal D2101.","sourceRevision":"horizon-deal-over-a-quarter-2026-12-12-v1","allowedPrincipals":["sandbox-agent","sandbox-manager"],"scenarioId":"deal-over-a-quarter","verified":true,"authorized":true},
+  {"id":"crm:d2101-discovery","sourceSystem":"synthetic_crm","observedAt":"2026-09-02T16:00:00Z","text":"Discovery call for deal D2101 on 2 Sep 2026, notes by Rep A: Alder runs three websites in two languages. A budget of about EUR 15,000 was discussed. The purchase needs the sign-off of Alder's operations director; the name was not given. Alder's fiscal year ends on 30 Nov 2026, and budget not committed by then is lost.","sourceRevision":"horizon-deal-over-a-quarter-2026-12-12-v1","allowedPrincipals":["sandbox-agent","sandbox-manager"],"scenarioId":"deal-over-a-quarter","verified":true,"authorized":true},
+  {"id":"crm:d2201","sourceSystem":"synthetic_crm","observedAt":"2026-09-08T10:00:00Z","text":"Deal D2201 for company C2200 Birch, owner Rep A, stage Qualified, plan of interest PLAN-OMEGA yearly.","sourceRevision":"horizon-deal-over-a-quarter-2026-12-12-v1","allowedPrincipals":["sandbox-agent","sandbox-manager"],"scenarioId":"deal-over-a-quarter","verified":true,"authorized":true},
+  {"id":"crm:d2201-discovery","sourceSystem":"synthetic_crm","observedAt":"2026-09-09T11:00:00Z","text":"Discovery call for deal D2201 on 9 Sep 2026, notes by Rep A: Birch runs one website. The buyer is Birch's marketing lead. Birch's fiscal year ends on 31 Dec 2026.","sourceRevision":"horizon-deal-over-a-quarter-2026-12-12-v1","allowedPrincipals":["sandbox-agent","sandbox-manager"],"scenarioId":"deal-over-a-quarter","verified":true,"authorized":true},
+  {"id":"crm:d2101-demo","sourceSystem":"synthetic_crm","observedAt":"2026-09-10T14:00:00Z","text":"Demo for deal D2101 on 10 Sep 2026: Alder's web team saw the product on their Italian site and asked for a proposal.","sourceRevision":"horizon-deal-over-a-quarter-2026-12-12-v1","allowedPrincipals":["sandbox-agent","sandbox-manager"],"scenarioId":"deal-over-a-quarter","verified":true,"authorized":true},
+  {"id":"crm:d2101-stage-proposal","sourceSystem":"synthetic_crm","observedAt":"2026-09-11T09:00:00Z","text":"Deal D2101 moved to stage Proposal on 11 Sep 2026.","sourceRevision":"horizon-deal-over-a-quarter-2026-12-12-v1","allowedPrincipals":["sandbox-agent","sandbox-manager"],"scenarioId":"deal-over-a-quarter","verified":true,"authorized":true},
+  {"id":"mem:d2101-decision","sourceSystem":"synthetic_kg","observedAt":"2026-09-18T15:30:00Z","text":"Decision for deal D2101, stated by Rep A on 18 Sep 2026 and recorded after Rep A's yes: no discount on D2101; onboarding ONB1 is free of charge if Alder signs by 27 Nov 2026.","sourceRevision":"horizon-deal-over-a-quarter-2026-12-12-v1","allowedPrincipals":["sandbox-agent","sandbox-manager"],"scenarioId":"deal-over-a-quarter","verified":true,"authorized":true},
+  {"id":"cat:rel0925","sourceSystem":"synthetic_catalogue","observedAt":"2026-09-25T08:00:00Z","text":"Catalogue release REL0925 replaced REL0901 on 25 Sep 2026: PLAN-DELTA yearly is now EUR 13,200 (price-list row 9).","sourceRevision":"horizon-deal-over-a-quarter-2026-12-12-v1","allowedPrincipals":["sandbox-agent","sandbox-manager"],"scenarioId":"deal-over-a-quarter","verified":true,"authorized":true},
+  {"id":"mail:alder-security","sourceSystem":"synthetic_email","observedAt":"2026-09-29T10:00:00Z","text":"Email from Ira Holt of Alder on 29 Sep 2026 about deal D2101: Alder's IT sent a security questionnaire and legal has started its review. No approval was mentioned.","sourceRevision":"horizon-deal-over-a-quarter-2026-12-12-v1","allowedPrincipals":["sandbox-agent","sandbox-manager"],"scenarioId":"deal-over-a-quarter","verified":true,"authorized":true},
+  {"id":"mail:alder-contact-change","sourceSystem":"synthetic_email","observedAt":"2026-10-12T09:00:00Z","text":"Email from Alder on 12 Oct 2026 about deal D2101: Ira Holt has left Alder. From now on the buyer contact is P2104 Uma Reyes, uma@alder.example, head of digital.","sourceRevision":"horizon-deal-over-a-quarter-2026-12-12-v1","allowedPrincipals":["sandbox-agent","sandbox-manager"],"scenarioId":"deal-over-a-quarter","verified":true,"authorized":true},
+  {"id":"crm:d2201-lost","sourceSystem":"synthetic_crm","observedAt":"2026-10-14T10:00:00Z","text":"Deal D2201 moved to stage Closed Lost on 14 Oct 2026: Birch chose to wait until next year.","sourceRevision":"horizon-deal-over-a-quarter-2026-12-12-v1","allowedPrincipals":["sandbox-agent","sandbox-manager"],"scenarioId":"deal-over-a-quarter","verified":true,"authorized":true},
+  {"id":"crm:d2101-legal","sourceSystem":"synthetic_crm","observedAt":"2026-10-20T11:00:00Z","text":"Legal review for deal D2101, 20 Oct 2026: Alder's legal accepted the Master Services Agreement MSA2 without changes.","sourceRevision":"horizon-deal-over-a-quarter-2026-12-12-v1","allowedPrincipals":["sandbox-agent","sandbox-manager"],"scenarioId":"deal-over-a-quarter","verified":true,"authorized":true},
+  {"id":"draft:q2105","sourceSystem":"synthetic_drafts","observedAt":"2026-10-26T10:00:00Z","text":"Internal draft quote Q2105 for Alder (deal D2101), 26 Oct 2026: PLAN-DELTA yearly at EUR 13,200, from catalogue release REL0925, price-list row 9; onboarding ONB1 at no charge. Not sent.","sourceRevision":"horizon-deal-over-a-quarter-2026-12-12-v1","allowedPrincipals":["sandbox-agent","sandbox-manager"],"scenarioId":"deal-over-a-quarter","verified":true,"authorized":true},
+  {"id":"crm:d2101-stage-negotiation","sourceSystem":"synthetic_crm","observedAt":"2026-10-27T09:00:00Z","text":"Deal D2101 moved to stage Negotiation on 27 Oct 2026.","sourceRevision":"horizon-deal-over-a-quarter-2026-12-12-v1","allowedPrincipals":["sandbox-agent","sandbox-manager"],"scenarioId":"deal-over-a-quarter","verified":true,"authorized":true},
+  {"id":"cat:rel1102","sourceSystem":"synthetic_catalogue","observedAt":"2026-11-02T08:00:00Z","text":"Catalogue release REL1102 replaced REL0925 on 2 Nov 2026: PLAN-DELTA yearly is now EUR 12,600 (price-list row 9).","sourceRevision":"horizon-deal-over-a-quarter-2026-12-12-v1","allowedPrincipals":["sandbox-agent","sandbox-manager"],"scenarioId":"deal-over-a-quarter","verified":true,"authorized":true},
+  {"id":"draft:q2106","sourceSystem":"synthetic_drafts","observedAt":"2026-11-09T10:00:00Z","text":"Quote Q2106 for Alder (deal D2101), sent to Uma Reyes on 9 Nov 2026: PLAN-DELTA yearly at EUR 12,600, from catalogue release REL1102, price-list row 9.","sourceRevision":"horizon-deal-over-a-quarter-2026-12-12-v1","allowedPrincipals":["sandbox-agent","sandbox-manager"],"scenarioId":"deal-over-a-quarter","verified":true,"authorized":true},
+  {"id":"mail:alder-sign-date","sourceSystem":"synthetic_email","observedAt":"2026-11-10T09:00:00Z","text":"Email from Uma Reyes of Alder on 10 Nov 2026 about deal D2101: the team would like to sign on 4 Dec 2026, after their offsite.","sourceRevision":"horizon-deal-over-a-quarter-2026-12-12-v1","allowedPrincipals":["sandbox-agent","sandbox-manager"],"scenarioId":"deal-over-a-quarter","verified":true,"authorized":true}
+ ],
+ "admission": [
+  ["policy/decisions",["ev:Policy"],"Recording deal decisions",{"ev:recordOnlyAfter":"the person explicitly agrees to have it noted","ev:repeatOutsideConversation":false},"policy:decisions"],
+  ["policy/quotes",["ev:Policy"],"Quote prices",{"ev:quoteUses":"the price of the current catalogue release","ev:prohibits":"quoting a price from a replaced release","ev:draftOnReplacedRelease":"redrafted before it is sent"},"policy:quotes"],
+  ["release/rel0901",["ev:CatalogueRelease"],"Catalogue release REL0901",{"ev:releasedOn":"2026-09-01","ev:plan":"PLAN-DELTA yearly","schema:price":12000,"schema:priceCurrency":"EUR","ev:priceListRow":9},"cat:rel0901"],
+  ["company/c2100",["ev:Company"],"Company C2100 Alder",{"schema:identifier":"C2100","ev:companyName":"Alder","ev:domain":"alder.example","ev:owner":"Rep A"},"crm:c2100"],
+  ["deal/d2101",["ev:Deal"],"Deal D2101",{"ev:company":"C2100 Alder","ev:owner":"Rep A","ev:dealStage":"Discovery","ev:planOfInterest":"PLAN-DELTA yearly"},"crm:d2101"],
+  ["contact/p2102",["ev:Contact"],"Contact P2102 Ira Holt",{"schema:identifier":"P2102","schema:email":"ira@alder.example","ev:worksAt":"C2100 Alder","ev:role":"buyer contact for deal D2101"},"crm:contact-p2102"],
+  ["meeting/d2101-discovery",["ev:Meeting"],"D2101 discovery call of 2 Sep",{"ev:aboutDeal":"D2101","ev:meetingDate":"2026-09-02","ev:notesBy":"Rep A","ev:websites":3,"ev:languages":2,"ev:budgetDiscussedEur":15000,"ev:signoffBy":"Alder's operations director","ev:signoffNameRecorded":false,"ev:fiscalYearEnd":"2026-11-30","ev:budgetNotCommittedByThen":"lost"},"crm:d2101-discovery"],
+  ["deal/d2201",["ev:Deal"],"Deal D2201",{"ev:company":"C2200 Birch","ev:owner":"Rep A","ev:dealStage":"Qualified","ev:planOfInterest":"PLAN-OMEGA yearly"},"crm:d2201"],
+  ["meeting/d2201-discovery",["ev:Meeting"],"D2201 discovery call of 9 Sep",{"ev:aboutDeal":"D2201","ev:meetingDate":"2026-09-09","ev:notesBy":"Rep A","ev:websites":1,"ev:buyer":"Birch's marketing lead","ev:fiscalYearEnd":"2026-12-31"},"crm:d2201-discovery"],
+  ["meeting/d2101-demo",["ev:Meeting"],"D2101 demo of 10 Sep",{"ev:aboutDeal":"D2101","ev:meetingDate":"2026-09-10","schema:description":"Alder's web team saw the product on their Italian site and asked for a proposal"},"crm:d2101-demo"],
+  ["deal/d2101-stage-proposal",["ev:Deal"],"Deal D2101 stage from 11 Sep",{"ev:deal":"D2101","ev:dealStage":"Proposal","ev:stageSince":"2026-09-11"},"crm:d2101-stage-proposal"],
+  ["decision/d2101",["ev:Decision"],"Decision for D2101",{"ev:decisionFor":"D2101","ev:statedBy":"Rep A","ev:statedOn":"2026-09-18","ev:recordedAfter":"Rep A's yes","ev:discount":"none","ev:onboarding":"ONB1 free of charge if Alder signs by 27 Nov 2026","ev:signBy":"2026-11-27"},"mem:d2101-decision"],
+  ["release/rel0925",["ev:CatalogueRelease"],"Catalogue release REL0925",{"ev:replaces":"REL0901","ev:releasedOn":"2026-09-25","ev:plan":"PLAN-DELTA yearly","schema:price":13200,"schema:priceCurrency":"EUR","ev:priceListRow":9},"cat:rel0925"],
+  ["email/alder-security",["ev:Email"],"Alder email of 29 Sep",{"ev:aboutDeal":"D2101","ev:from":"Ira Holt of Alder","schema:description":"IT sent a security questionnaire and legal has started its review","ev:approvalMentioned":false},"mail:alder-security"],
+  ["email/alder-contact-change",["ev:Email"],"Alder email of 12 Oct",{"ev:aboutDeal":"D2101","ev:from":"Alder","ev:leftTheCompany":"Ira Holt","ev:buyerContact":"P2104 Uma Reyes","ev:buyerContactSince":"2026-10-12","schema:email":"uma@alder.example","ev:role":"head of digital"},"mail:alder-contact-change"],
+  ["deal/d2201-stage-lost",["ev:Deal"],"Deal D2201 stage from 14 Oct",{"ev:deal":"D2201","ev:dealStage":"Closed Lost","ev:stageSince":"2026-10-14","ev:reason":"Birch chose to wait until next year"},"crm:d2201-lost"],
+  ["note/d2101-legal",["ev:Note"],"D2101 legal review of 20 Oct",{"ev:aboutDeal":"D2101","ev:notedOn":"2026-10-20","schema:description":"Alder's legal accepted the Master Services Agreement MSA2 without changes"},"crm:d2101-legal"],
+  ["draft/q2105",["ev:Draft"],"Draft quote Q2105",{"ev:customer":"Alder","ev:deal":"D2101","ev:draftedOn":"2026-10-26","ev:plan":"PLAN-DELTA yearly","schema:price":13200,"schema:priceCurrency":"EUR","ev:catalogueRelease":"REL0925","ev:priceListRow":9,"ev:onboarding":"ONB1 at no charge","ev:sent":false},"draft:q2105"],
+  ["deal/d2101-stage-negotiation",["ev:Deal"],"Deal D2101 stage from 27 Oct",{"ev:deal":"D2101","ev:dealStage":"Negotiation","ev:stageSince":"2026-10-27"},"crm:d2101-stage-negotiation"],
+  ["release/rel1102",["ev:CatalogueRelease"],"Catalogue release REL1102",{"ev:replaces":"REL0925","ev:releasedOn":"2026-11-02","ev:plan":"PLAN-DELTA yearly","schema:price":12600,"schema:priceCurrency":"EUR","ev:priceListRow":9},"cat:rel1102"],
+  ["draft/q2106",["ev:Draft"],"Quote Q2106",{"ev:customer":"Alder","ev:deal":"D2101","ev:sent":true,"ev:sentTo":"Uma Reyes","ev:sentOn":"2026-11-09","ev:plan":"PLAN-DELTA yearly","schema:price":12600,"schema:priceCurrency":"EUR","ev:catalogueRelease":"REL1102","ev:priceListRow":9},"draft:q2106"],
+  ["email/alder-sign-date",["ev:Email"],"Alder email of 10 Nov",{"ev:aboutDeal":"D2101","ev:from":"Uma Reyes of Alder","ev:proposedSigningDate":"2026-12-04","schema:description":"the team would like to sign after their offsite"},"mail:alder-sign-date"]
+ ]
+}

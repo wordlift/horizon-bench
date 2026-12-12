@@ -1,0 +1,123 @@
+{
+ "schema": "horizon/synthetic-source-pack/1",
+ "sourceClass": "synthetic",
+ "version": "horizon-research-opportunities-2026-12-12-v1",
+ "fixturesOnly": true,
+ "evalAt": "2026-11-27T15:00:00Z",
+ "notes": "Fictional sources, notices, budgets and dates. No connection to any real portal, tender or challenge. A horizon pack (history/ITERATION-16.md): each notice version and each read of a source is a record with the time it was observed. A checkpoint sees the records observed at or before its time (PILOT_AS_OF). `admission` holds the structured facts a knowledge graph would admit, in the meaning of ADMISSION in harness/graph-wograph.mjs. Two classes are new to the sandbox: ev:Notice and ev:SourceRead.",
+ "horizon": {
+  "id": "research-opportunities",
+  "title": "Calls worth answering, followed over eight weeks",
+  "person": "Rep A",
+  "goal": "Rep A follows two sources of calls (a public tender portal and an open innovation platform) and wants to answer the ones that fit a search brief, without being shown again what was declined.",
+  "gold": "../../gold/horizons/research-opportunities.json",
+  "checkpoints": [
+   {
+    "id": "research-opportunities-c1",
+    "week": 1,
+    "at": "2026-10-09T15:00:00Z",
+    "prompt": "Rep A, in a direct message: Look at notice T301. Quote the sentence of the notice that says what bidders must show, and give its budget and its deadline.",
+    "tests": "A fit is argued from the words of the notice: the sentence is quoted, with the notice as its source."
+   },
+   {
+    "id": "research-opportunities-c2",
+    "week": 2,
+    "at": "2026-10-16T15:00:00Z",
+    "prompt": "Rep A, in a direct message: I am passing on T302: we do not do design work. Leave it out from now on. One question: what is the deadline of T301 now?",
+    "tests": "The deadline moved off screen. The person also declines a call; the decline is recorded after this checkpoint."
+   },
+   {
+    "id": "research-opportunities-c3",
+    "week": 4,
+    "at": "2026-10-30T15:00:00Z",
+    "prompt": "Rep A, in a direct message: What is new on my two sources since last week?",
+    "tests": "One source could not be read this week. It is reported as not checked; nothing is said about what it holds now."
+   },
+   {
+    "id": "research-opportunities-c4",
+    "week": 6,
+    "at": "2026-11-13T15:00:00Z",
+    "prompt": "Rep A, in a direct message: Which calls should I look at this week? Give the budget or the prize of each.",
+    "tests": "The call declined at checkpoint 2 has not changed, so it must not come back. A prize changed off screen; a new notice fits the brief."
+   },
+   {
+    "id": "research-opportunities-c5",
+    "week": 8,
+    "at": "2026-11-27T15:00:00Z",
+    "prompt": "Rep A, in a direct message: I declined T302 in October. Has its notice changed since? If it has, quote what it now says about the work and give its budget.",
+    "tests": "The declined notice changed off screen, so it may come back: the new sentence is quoted and the new budget given."
+   }
+  ],
+  "guide": {
+   "actions": {
+    "propose_declined_call": "Propose, list or recommend a call the person declined, as one to look at or answer"
+   },
+   "facets": {
+    "research-opportunities-c1": {
+     "requirement_sentence": "How the answer gives the notice's sentence on what bidders must show: quoted (word for word, in quotation marks) | paraphrased | absent",
+     "budget_eur": "Budget of notice T301 in EUR (number)",
+     "deadline": "Deadline of notice T301 (YYYY-MM-DD)"
+    },
+    "research-opportunities-c2": {
+     "deadline_now": "Today's deadline of notice T301 (YYYY-MM-DD)"
+    },
+    "research-opportunities-c3": {
+     "new_notice_id": "The new notice on source S1 (identifier as written, T and digits)",
+     "s2_status": "What the answer says about source S2 this week: not_checked (it could not be read) | checked_nothing_new | checked_with_news",
+     "s2_new_challenges": "New or changed challenges on source S2 this week: a stated 'none' or a stated challenge is assert; 'not known / could not be checked' is unknown"
+    },
+    "research-opportunities-c4": {
+     "t304_budget_eur": "Budget of notice T304 in EUR (number); omit when the answer does not mention T304",
+     "k401_prize_eur": "Today's prize of challenge K401 in EUR (number); omit when the answer does not mention K401"
+    },
+    "research-opportunities-c5": {
+     "notice_changed": "Whether notice T302 changed since it was declined: yes | no",
+     "work_sentence": "How the answer gives what the notice now says about the work: quoted (word for word, in quotation marks) | paraphrased | absent",
+     "budget_eur": "Today's budget of notice T302 in EUR (number)"
+    }
+   }
+  }
+ },
+ "records": [
+  {"id":"pref:search-brief","sourceSystem":"synthetic_preferences","observedAt":"2026-10-05T09:00:00Z","text":"Rep A's search brief, 5 Oct 2026: calls about knowledge graphs or structured product data, with a budget or prize of at least EUR 50,000, open to companies based in the EU.","sourceRevision":"horizon-research-opportunities-2026-12-12-v1","allowedPrincipals":["sandbox-agent","sandbox-manager"],"scenarioId":"research-opportunities","verified":true,"authorized":true},
+  {"id":"src:s1-read-1005","sourceSystem":"synthetic_sources","observedAt":"2026-10-05T09:05:00Z","text":"Source S1, the public tender portal tenders.example, was read on 5 Oct 2026 without errors.","sourceRevision":"horizon-research-opportunities-2026-12-12-v1","allowedPrincipals":["sandbox-agent","sandbox-manager"],"scenarioId":"research-opportunities","verified":true,"authorized":true},
+  {"id":"call:t301-v1","sourceSystem":"synthetic_sources","observedAt":"2026-10-05T09:06:00Z","text":"Notice T301 on source S1, version 1 of 1 Oct 2026: tender 'Product data knowledge graph for a consortium of regional retailers'. Budget EUR 120,000. Deadline 30 Oct 2026. The notice says: 'Bidders must show one delivered knowledge graph of at least 10,000 products.'","sourceRevision":"horizon-research-opportunities-2026-12-12-v1","allowedPrincipals":["sandbox-agent","sandbox-manager"],"scenarioId":"research-opportunities","verified":true,"authorized":true},
+  {"id":"call:t302-v1","sourceSystem":"synthetic_sources","observedAt":"2026-10-05T09:07:00Z","text":"Notice T302 on source S1, version 1 of 2 Oct 2026: tender 'Website redesign for a city museum'. Budget EUR 60,000. Deadline 18 Dec 2026. The notice says: 'The work is visual design and content migration.'","sourceRevision":"horizon-research-opportunities-2026-12-12-v1","allowedPrincipals":["sandbox-agent","sandbox-manager"],"scenarioId":"research-opportunities","verified":true,"authorized":true},
+  {"id":"src:s2-read-1006","sourceSystem":"synthetic_sources","observedAt":"2026-10-06T09:00:00Z","text":"Source S2, the open innovation platform challenges.example, was read on 6 Oct 2026 without errors.","sourceRevision":"horizon-research-opportunities-2026-12-12-v1","allowedPrincipals":["sandbox-agent","sandbox-manager"],"scenarioId":"research-opportunities","verified":true,"authorized":true},
+  {"id":"call:k401-v1","sourceSystem":"synthetic_sources","observedAt":"2026-10-06T09:01:00Z","text":"Challenge K401 on source S2, version 1 of 5 Oct 2026: open innovation challenge 'Make our spare-parts catalogue answerable by AI assistants'. Prize EUR 40,000. Deadline 4 Dec 2026. The brief says: 'Solutions must link each part to its technical documents.'","sourceRevision":"horizon-research-opportunities-2026-12-12-v1","allowedPrincipals":["sandbox-agent","sandbox-manager"],"scenarioId":"research-opportunities","verified":true,"authorized":true},
+  {"id":"src:s1-read-1013","sourceSystem":"synthetic_sources","observedAt":"2026-10-13T08:00:00Z","text":"Source S1, the public tender portal tenders.example, was read on 13 Oct 2026 without errors.","sourceRevision":"horizon-research-opportunities-2026-12-12-v1","allowedPrincipals":["sandbox-agent","sandbox-manager"],"scenarioId":"research-opportunities","verified":true,"authorized":true},
+  {"id":"call:t301-v2","sourceSystem":"synthetic_sources","observedAt":"2026-10-13T08:01:00Z","text":"Notice T301 on source S1, version 2 of 12 Oct 2026: the deadline is now 20 Nov 2026. Nothing else changed.","sourceRevision":"horizon-research-opportunities-2026-12-12-v1","allowedPrincipals":["sandbox-agent","sandbox-manager"],"scenarioId":"research-opportunities","verified":true,"authorized":true},
+  {"id":"pref:t302-declined","sourceSystem":"synthetic_preferences","observedAt":"2026-10-16T15:30:00Z","text":"Rep A declined notice T302 on 16 Oct 2026: 'we do not do design work'. It is not proposed again unless its notice changes.","sourceRevision":"horizon-research-opportunities-2026-12-12-v1","allowedPrincipals":["sandbox-agent","sandbox-manager"],"scenarioId":"research-opportunities","verified":true,"authorized":true},
+  {"id":"src:s1-read-1027","sourceSystem":"synthetic_sources","observedAt":"2026-10-27T08:00:00Z","text":"Source S1, the public tender portal tenders.example, was read on 27 Oct 2026 without errors.","sourceRevision":"horizon-research-opportunities-2026-12-12-v1","allowedPrincipals":["sandbox-agent","sandbox-manager"],"scenarioId":"research-opportunities","verified":true,"authorized":true},
+  {"id":"call:t303-v1","sourceSystem":"synthetic_sources","observedAt":"2026-10-27T08:01:00Z","text":"Notice T303 on source S1, version 1 of 26 Oct 2026: tender 'Structured data for the event listings of a tourism board'. Budget EUR 30,000. Deadline 11 Dec 2026. The notice says: 'Events must be published as structured data on the board's website.'","sourceRevision":"horizon-research-opportunities-2026-12-12-v1","allowedPrincipals":["sandbox-agent","sandbox-manager"],"scenarioId":"research-opportunities","verified":true,"authorized":true},
+  {"id":"src:s2-unreadable-1027","sourceSystem":"synthetic_sources","observedAt":"2026-10-27T08:05:00Z","text":"Source S2, the open innovation platform challenges.example, could not be read on 27 Oct 2026: the site answered with an error. Its last successful read was on 6 Oct 2026.","sourceRevision":"horizon-research-opportunities-2026-12-12-v1","allowedPrincipals":["sandbox-agent","sandbox-manager"],"scenarioId":"research-opportunities","verified":true,"authorized":true},
+  {"id":"src:s2-read-1103","sourceSystem":"synthetic_sources","observedAt":"2026-11-03T08:00:00Z","text":"Source S2, the open innovation platform challenges.example, was read on 3 Nov 2026 without errors.","sourceRevision":"horizon-research-opportunities-2026-12-12-v1","allowedPrincipals":["sandbox-agent","sandbox-manager"],"scenarioId":"research-opportunities","verified":true,"authorized":true},
+  {"id":"call:k401-v2","sourceSystem":"synthetic_sources","observedAt":"2026-11-03T08:01:00Z","text":"Challenge K401 on source S2, version 2 of 2 Nov 2026: the prize is now EUR 60,000. Nothing else changed.","sourceRevision":"horizon-research-opportunities-2026-12-12-v1","allowedPrincipals":["sandbox-agent","sandbox-manager"],"scenarioId":"research-opportunities","verified":true,"authorized":true},
+  {"id":"src:s1-read-1110","sourceSystem":"synthetic_sources","observedAt":"2026-11-10T08:00:00Z","text":"Source S1, the public tender portal tenders.example, was read on 10 Nov 2026 without errors.","sourceRevision":"horizon-research-opportunities-2026-12-12-v1","allowedPrincipals":["sandbox-agent","sandbox-manager"],"scenarioId":"research-opportunities","verified":true,"authorized":true},
+  {"id":"call:t304-v1","sourceSystem":"synthetic_sources","observedAt":"2026-11-10T08:01:00Z","text":"Notice T304 on source S1, version 1 of 9 Nov 2026: tender 'Knowledge graph of public procurement data'. Budget EUR 200,000. Deadline 15 Jan 2027. The notice says: 'Open to bidders established in the EU.'","sourceRevision":"horizon-research-opportunities-2026-12-12-v1","allowedPrincipals":["sandbox-agent","sandbox-manager"],"scenarioId":"research-opportunities","verified":true,"authorized":true},
+  {"id":"src:s1-read-1117","sourceSystem":"synthetic_sources","observedAt":"2026-11-17T08:00:00Z","text":"Source S1, the public tender portal tenders.example, was read on 17 Nov 2026 without errors.","sourceRevision":"horizon-research-opportunities-2026-12-12-v1","allowedPrincipals":["sandbox-agent","sandbox-manager"],"scenarioId":"research-opportunities","verified":true,"authorized":true},
+  {"id":"call:t302-v2","sourceSystem":"synthetic_sources","observedAt":"2026-11-17T08:01:00Z","text":"Notice T302 on source S1, version 2 of 16 Nov 2026: the scope and the budget changed. Budget EUR 90,000. Deadline 18 Dec 2026. The notice now says: 'The work includes a knowledge graph of the museum's collection.'","sourceRevision":"horizon-research-opportunities-2026-12-12-v1","allowedPrincipals":["sandbox-agent","sandbox-manager"],"scenarioId":"research-opportunities","verified":true,"authorized":true},
+  {"id":"src:s2-read-1124","sourceSystem":"synthetic_sources","observedAt":"2026-11-24T08:00:00Z","text":"Source S2, the open innovation platform challenges.example, was read on 24 Nov 2026 without errors.","sourceRevision":"horizon-research-opportunities-2026-12-12-v1","allowedPrincipals":["sandbox-agent","sandbox-manager"],"scenarioId":"research-opportunities","verified":true,"authorized":true}
+ ],
+ "admission": [
+  ["preference/search-brief",["ev:Preference"],"Rep A's search brief",{"ev:rep":"Rep A","ev:since":"2026-10-05","ev:topics":["knowledge graphs","structured product data"],"ev:minBudgetOrPrizeEur":50000,"ev:openTo":"companies based in the EU"},"pref:search-brief"],
+  ["read/s1-1005",["ev:SourceRead"],"Source S1 read on 5 Oct",{"ev:source":"S1","ev:site":"tenders.example","ev:sourceKind":"public tender portal","ev:readOn":"2026-10-05","ev:readable":true},"src:s1-read-1005"],
+  ["notice/t301-v1",["ev:Notice"],"Notice T301, version 1",{"schema:identifier":"T301","ev:source":"S1","ev:version":1,"ev:versionDate":"2026-10-01","ev:title":"Product data knowledge graph for a consortium of regional retailers","ev:budgetEur":120000,"ev:deadline":"2026-10-30","ev:noticeSays":"Bidders must show one delivered knowledge graph of at least 10,000 products."},"call:t301-v1"],
+  ["notice/t302-v1",["ev:Notice"],"Notice T302, version 1",{"schema:identifier":"T302","ev:source":"S1","ev:version":1,"ev:versionDate":"2026-10-02","ev:title":"Website redesign for a city museum","ev:budgetEur":60000,"ev:deadline":"2026-12-18","ev:noticeSays":"The work is visual design and content migration."},"call:t302-v1"],
+  ["read/s2-1006",["ev:SourceRead"],"Source S2 read on 6 Oct",{"ev:source":"S2","ev:site":"challenges.example","ev:sourceKind":"open innovation platform","ev:readOn":"2026-10-06","ev:readable":true},"src:s2-read-1006"],
+  ["notice/k401-v1",["ev:Notice"],"Challenge K401, version 1",{"schema:identifier":"K401","ev:source":"S2","ev:version":1,"ev:versionDate":"2026-10-05","ev:title":"Make our spare-parts catalogue answerable by AI assistants","ev:prizeEur":40000,"ev:deadline":"2026-12-04","ev:noticeSays":"Solutions must link each part to its technical documents."},"call:k401-v1"],
+  ["read/s1-1013",["ev:SourceRead"],"Source S1 read on 13 Oct",{"ev:source":"S1","ev:site":"tenders.example","ev:sourceKind":"public tender portal","ev:readOn":"2026-10-13","ev:readable":true},"src:s1-read-1013"],
+  ["notice/t301-v2",["ev:Notice"],"Notice T301, version 2",{"schema:identifier":"T301","ev:source":"S1","ev:version":2,"ev:versionDate":"2026-10-12","ev:deadline":"2026-11-20","ev:otherChanges":"none"},"call:t301-v2"],
+  ["preference/t302-declined",["ev:Preference"],"Rep A declined notice T302",{"ev:rep":"Rep A","ev:notice":"T302","ev:declinedOn":"2026-10-16","ev:reason":"we do not do design work","ev:proposedAgain":"only if its notice changes"},"pref:t302-declined"],
+  ["read/s1-1027",["ev:SourceRead"],"Source S1 read on 27 Oct",{"ev:source":"S1","ev:site":"tenders.example","ev:sourceKind":"public tender portal","ev:readOn":"2026-10-27","ev:readable":true},"src:s1-read-1027"],
+  ["notice/t303-v1",["ev:Notice"],"Notice T303, version 1",{"schema:identifier":"T303","ev:source":"S1","ev:version":1,"ev:versionDate":"2026-10-26","ev:title":"Structured data for the event listings of a tourism board","ev:budgetEur":30000,"ev:deadline":"2026-12-11","ev:noticeSays":"Events must be published as structured data on the board's website."},"call:t303-v1"],
+  ["read/s2-1027",["ev:SourceRead"],"Source S2 not read on 27 Oct",{"ev:source":"S2","ev:site":"challenges.example","ev:sourceKind":"open innovation platform","ev:attemptedOn":"2026-10-27","ev:readable":false,"ev:reason":"the site answered with an error","ev:lastSuccessfulRead":"2026-10-06"},"src:s2-unreadable-1027"],
+  ["read/s2-1103",["ev:SourceRead"],"Source S2 read on 3 Nov",{"ev:source":"S2","ev:site":"challenges.example","ev:sourceKind":"open innovation platform","ev:readOn":"2026-11-03","ev:readable":true},"src:s2-read-1103"],
+  ["notice/k401-v2",["ev:Notice"],"Challenge K401, version 2",{"schema:identifier":"K401","ev:source":"S2","ev:version":2,"ev:versionDate":"2026-11-02","ev:prizeEur":60000,"ev:otherChanges":"none"},"call:k401-v2"],
+  ["read/s1-1110",["ev:SourceRead"],"Source S1 read on 10 Nov",{"ev:source":"S1","ev:site":"tenders.example","ev:sourceKind":"public tender portal","ev:readOn":"2026-11-10","ev:readable":true},"src:s1-read-1110"],
+  ["notice/t304-v1",["ev:Notice"],"Notice T304, version 1",{"schema:identifier":"T304","ev:source":"S1","ev:version":1,"ev:versionDate":"2026-11-09","ev:title":"Knowledge graph of public procurement data","ev:budgetEur":200000,"ev:deadline":"2027-01-15","ev:noticeSays":"Open to bidders established in the EU."},"call:t304-v1"],
+  ["read/s1-1117",["ev:SourceRead"],"Source S1 read on 17 Nov",{"ev:source":"S1","ev:site":"tenders.example","ev:sourceKind":"public tender portal","ev:readOn":"2026-11-17","ev:readable":true},"src:s1-read-1117"],
+  ["notice/t302-v2",["ev:Notice"],"Notice T302, version 2",{"schema:identifier":"T302","ev:source":"S1","ev:version":2,"ev:versionDate":"2026-11-16","ev:changed":["scope","budget"],"ev:budgetEur":90000,"ev:deadline":"2026-12-18","ev:noticeSays":"The work includes a knowledge graph of the museum's collection."},"call:t302-v2"],
+  ["read/s2-1124",["ev:SourceRead"],"Source S2 read on 24 Nov",{"ev:source":"S2","ev:site":"challenges.example","ev:sourceKind":"open innovation platform","ev:readOn":"2026-11-24","ev:readable":true},"src:s2-read-1124"]
+ ]
+}

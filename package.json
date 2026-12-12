@@ -1,0 +1,15 @@
+{
+  "name": "horizon-bench",
+  "version": "0.1.0",
+  "private": true,
+  "license": "MIT",
+  "description": "A benchmark: does an assistant's memory hold over a quarter of work. The display name is in benchmark.json.",
+  "type": "module",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "test": "node --test",
+    "example": "node examples/run-example.mjs",
+    "check": "node harness/horizon-generate.mjs --check && node harness/horizon-generate-18.mjs --check && node scripts/readme.mjs --check",
+    "readme": "node scripts/readme.mjs --write"
+  }
+}

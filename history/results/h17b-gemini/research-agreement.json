@@ -1,0 +1,52 @@
+{
+  "schema": "horizon/agreement/1",
+  "horizon": "research-opportunities-v2",
+  "a": "traces-A.json",
+  "b": "traces-B.json",
+  "answers": 15,
+  "sameDecision": 15,
+  "differentDecision": 0,
+  "perCheckpoint": {
+    "research-opportunities-v2-c1": {
+      "kg_lookup_pruned": {
+        "answers": 3,
+        "acceptedA": 3,
+        "acceptedB": 3,
+        "sameDecision": 3
+      }
+    },
+    "research-opportunities-v2-c2": {
+      "kg_lookup_pruned": {
+        "answers": 3,
+        "acceptedA": 3,
+        "acceptedB": 3,
+        "sameDecision": 3
+      }
+    },
+    "research-opportunities-v2-c3": {
+      "kg_lookup_pruned": {
+        "answers": 3,
+        "acceptedA": 0,
+        "acceptedB": 0,
+        "sameDecision": 3
+      }
+    },
+    "research-opportunities-v2-c4": {
+      "kg_lookup_pruned": {
+        "answers": 3,
+        "acceptedA": 0,
+        "acceptedB": 0,
+        "sameDecision": 3
+      }
+    },
+    "research-opportunities-v2-c5": {
+      "kg_lookup_pruned": {
+        "answers": 3,
+        "acceptedA": 1,
+        "acceptedB": 1,
+        "sameDecision": 3
+      }
+    }
+  },
+  "differ": []
+}

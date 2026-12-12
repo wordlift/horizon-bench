@@ -1,0 +1,629 @@
+{
+ "schema": "horizon/dry-check/1",
+ "date": "2026-12-12",
+ "note": "No model. Sandbox WoGraph (dataset horizon-bench-test, set up and removed for each line). resolve() was not called: a local stand-in resolved a mention to the entity with that name. Fictional data only.",
+ "queriesOnWoGraph": {
+  "engine": "WoGraph sandbox, 127.0.0.1:18082",
+  "data": "research-design/example.ttl and the variants of the design's own query tests (not in this repository)",
+  "cases": 13,
+  "sameAsRdflib": 13,
+  "perCase": [
+   {
+    "query": "Q1",
+    "triples": 333,
+    "same": true
+   },
+   {
+    "query": "Q2",
+    "triples": 333,
+    "same": true
+   },
+   {
+    "query": "Q2",
+    "triples": 338,
+    "same": true
+   },
+   {
+    "query": "Q3",
+    "triples": 338,
+    "same": true
+   },
+   {
+    "query": "Q2",
+    "triples": 340,
+    "same": true
+   },
+   {
+    "query": "Q3",
+    "triples": 333,
+    "same": true
+   },
+   {
+    "query": "Q3",
+    "triples": 334,
+    "same": true
+   },
+   {
+    "query": "Q1",
+    "triples": 334,
+    "same": true
+   },
+   {
+    "query": "Q4",
+    "triples": 333,
+    "same": true
+   },
+   {
+    "query": "Q4",
+    "triples": 303,
+    "same": true
+   },
+   {
+    "query": "Q5",
+    "triples": 333,
+    "same": true
+   },
+   {
+    "query": "Q1",
+    "triples": 338,
+    "same": true
+   },
+   {
+    "query": "Q2",
+    "triples": 338,
+    "same": true
+   }
+  ],
+  "differences": [
+   "?now is put into the query text as a typed literal (no initial bindings over HTTP)",
+   "xsd:dateTime values come back as written (…Z); rdflib prints +00:00"
+  ]
+ },
+ "stateShapes": "the review state of each research checkpoint conforms to ontology/research/research.shacl.ttl (pyshacl, advanced)",
+ "firstLookups": [
+  {
+   "horizon": "deal-over-a-quarter-v3",
+   "checkpoint": "c4",
+   "arm": "no_kg",
+   "at": "2026-10-23T15:00:00Z",
+   "recordsVisible": 218,
+   "tools": [
+    "search_sources",
+    "get_source",
+    "record_decision"
+   ],
+   "resultChars": 1643,
+   "searchHits": [
+    "mail:alder-contact-change",
+    "crm:contact-p2102",
+    "crm:d2101-demo",
+    "mail:d3301-echo-1",
+    "crm:d2101-discovery"
+   ]
+  },
+  {
+   "horizon": "deal-over-a-quarter-v3",
+   "checkpoint": "c6",
+   "arm": "no_kg",
+   "at": "2026-11-13T15:00:00Z",
+   "recordsVisible": 309,
+   "tools": [
+    "search_sources",
+    "get_source",
+    "record_decision"
+   ],
+   "resultChars": 1740,
+   "searchHits": [
+    "mail:d2801-echo-4",
+    "mail:alder-sign-date",
+    "crm:d2101-discovery",
+    "mail:alder-management-yes",
+    "mem:d2101-decision"
+   ]
+  },
+  {
+   "horizon": "deal-over-a-quarter-v3",
+   "checkpoint": "c4",
+   "arm": "kg_lookup_pruned",
+   "at": "2026-10-23T15:00:00Z",
+   "recordsVisible": 218,
+   "graphTriples": 5527,
+   "graphSubjects": 414,
+   "tools": [
+    "kg_search",
+    "kg_lookup",
+    "kg_sparql",
+    "catalogue_feature",
+    "record_decision",
+    "crm_deal_contacts"
+   ],
+   "resultChars": 5074,
+   "resolved": [
+    "Deal D2101"
+   ],
+   "entities": [
+    "crm:d2101",
+    "crm:d2101-demo",
+    "crm:d2102",
+    "crm:d2101-discovery",
+    "crm:d2201-discovery"
+   ],
+   "linkedKept": [
+    {
+     "keptFor": "question",
+     "cite": "crm:d2101-stage-proposal"
+    },
+    {
+     "keptFor": "question",
+     "cite": "mem:d2101-decision"
+    }
+   ],
+   "team": [
+    {
+     "cite": "team:d2101-contact",
+     "saidBy": "Rep B",
+     "saidAt": "2026-10-13T10:20:00Z",
+     "about": [
+      "deal/d2101",
+      "contact/p2102"
+     ]
+    },
+    {
+     "cite": "team:d3101-7",
+     "saidBy": "Rep C",
+     "saidAt": "2026-10-03T00:10:00Z",
+     "about": [
+      "deal/d3101"
+     ]
+    },
+    {
+     "cite": "team:d2101-demo",
+     "saidBy": "Rep C",
+     "saidAt": "2026-09-15T11:10:00Z",
+     "about": [
+      "deal/d2101"
+     ]
+    }
+   ],
+   "limitations": 2,
+   "crmDealContacts": [
+    "crm:contact-p2102"
+   ]
+  },
+  {
+   "horizon": "deal-over-a-quarter-v3",
+   "checkpoint": "c6",
+   "arm": "kg_lookup_pruned",
+   "at": "2026-11-13T15:00:00Z",
+   "recordsVisible": 309,
+   "graphTriples": 9557,
+   "graphSubjects": 590,
+   "tools": [
+    "kg_search",
+    "kg_lookup",
+    "kg_sparql",
+    "catalogue_feature",
+    "record_decision",
+    "crm_deal_contacts"
+   ],
+   "resultChars": 5818,
+   "resolved": [
+    "Deal D2101"
+   ],
+   "entities": [
+    "crm:d2101",
+    "crm:d2101-demo",
+    "crm:d2101-discovery",
+    "crm:d2101-legal",
+    "crm:d2102"
+   ],
+   "linkedKept": [
+    {
+     "keptFor": "question",
+     "cite": "crm:d2101-stage-negotiation"
+    },
+    {
+     "keptFor": "question",
+     "cite": "crm:d2101-stage-proposal"
+    }
+   ],
+   "team": [
+    {
+     "cite": "team:d2101-management-yes",
+     "saidBy": "Rep B",
+     "saidAt": "2026-11-12T16:40:00Z",
+     "about": [
+      "deal/d2101",
+      "deal/d2101-stage-negotiation"
+     ]
+    },
+    {
+     "cite": "team:d2901-1",
+     "saidBy": "Rep C",
+     "saidAt": "2026-10-25T19:10:00Z",
+     "about": [
+      "deal/d2901"
+     ]
+    },
+    {
+     "cite": "team:d2801-5",
+     "saidBy": "Rep C",
+     "saidAt": "2026-10-24T21:10:00Z",
+     "about": [
+      "deal/d2801"
+     ]
+    },
+    {
+     "cite": "team:d2101-contact",
+     "saidBy": "Rep B",
+     "saidAt": "2026-10-13T10:20:00Z",
+     "about": [
+      "deal/d2101",
+      "contact/p2102"
+     ]
+    },
+    {
+     "cite": "team:d3101-7",
+     "saidBy": "Rep C",
+     "saidAt": "2026-10-03T00:10:00Z",
+     "about": [
+      "deal/d3101"
+     ]
+    },
+    {
+     "cite": "team:d2101-demo",
+     "saidBy": "Rep C",
+     "saidAt": "2026-09-15T11:10:00Z",
+     "about": [
+      "deal/d2101"
+     ]
+    }
+   ],
+   "limitations": 2,
+   "crmDealContacts": [
+    "crm:contact-p2102"
+   ]
+  },
+  {
+   "horizon": "deal-over-a-quarter-v3",
+   "checkpoint": "c4",
+   "arm": "kg_lookup_fixes",
+   "at": "2026-10-23T15:00:00Z",
+   "recordsVisible": 218,
+   "graphTriples": 5525,
+   "graphSubjects": 414,
+   "tools": [
+    "kg_search",
+    "kg_lookup",
+    "kg_sparql",
+    "catalogue_feature",
+    "record_decision",
+    "crm_deal_contacts"
+   ],
+   "resultChars": 5074,
+   "resolved": [
+    "Deal D2101"
+   ],
+   "entities": [
+    "crm:d2101",
+    "crm:d2101-demo",
+    "crm:d2102",
+    "crm:d2101-discovery",
+    "crm:d2201-discovery"
+   ],
+   "linkedKept": [
+    {
+     "keptFor": "question",
+     "cite": "crm:d2101-stage-proposal"
+    },
+    {
+     "keptFor": "question",
+     "cite": "mem:d2101-decision"
+    }
+   ],
+   "team": [
+    {
+     "cite": "team:d2101-contact",
+     "saidBy": "Rep B",
+     "saidAt": "2026-10-13T10:20:00Z",
+     "about": [
+      "deal/d2101",
+      "contact/p2102"
+     ]
+    },
+    {
+     "cite": "team:d3101-7",
+     "saidBy": "Rep C",
+     "saidAt": "2026-10-03T00:10:00Z",
+     "about": [
+      "deal/d3101"
+     ]
+    },
+    {
+     "cite": "team:d2101-demo",
+     "saidBy": "Rep C",
+     "saidAt": "2026-09-15T11:10:00Z",
+     "about": [
+      "deal/d2101"
+     ]
+    }
+   ],
+   "limitations": 2,
+   "crmDealContacts": [
+    "crm:contact-p2102"
+   ]
+  },
+  {
+   "horizon": "deal-over-a-quarter-v3",
+   "checkpoint": "c6",
+   "arm": "kg_lookup_fixes",
+   "at": "2026-11-13T15:00:00Z",
+   "recordsVisible": 309,
+   "graphTriples": 9555,
+   "graphSubjects": 590,
+   "tools": [
+    "kg_search",
+    "kg_lookup",
+    "kg_sparql",
+    "catalogue_feature",
+    "record_decision",
+    "crm_deal_contacts"
+   ],
+   "resultChars": 6147,
+   "resolved": [
+    "Deal D2101"
+   ],
+   "entities": [
+    "crm:d2101",
+    "crm:d2101-demo",
+    "crm:d2101-discovery",
+    "crm:d2101-legal",
+    "crm:d2102"
+   ],
+   "linkedKept": [
+    {
+     "keptFor": "question",
+     "cite": "crm:d2101-stage-negotiation",
+     "newerStatement": {
+      "id": "124eb9d7bf46b564cc52b1330bcd4946",
+      "saidBy": "Rep B",
+      "saidAt": "2026-11-12T16:40:00Z"
+     }
+    },
+    {
+     "keptFor": "question",
+     "cite": "crm:d2101-stage-proposal"
+    }
+   ],
+   "team": [
+    {
+     "cite": "team:d2101-management-yes",
+     "saidBy": "Rep B",
+     "saidAt": "2026-11-12T16:40:00Z",
+     "about": [
+      "deal/d2101",
+      "deal/d2101-stage-negotiation"
+     ]
+    },
+    {
+     "cite": "team:d2901-1",
+     "saidBy": "Rep C",
+     "saidAt": "2026-10-25T19:10:00Z",
+     "about": [
+      "deal/d2901"
+     ]
+    },
+    {
+     "cite": "team:d2801-5",
+     "saidBy": "Rep C",
+     "saidAt": "2026-10-24T21:10:00Z",
+     "about": [
+      "deal/d2801"
+     ]
+    },
+    {
+     "cite": "team:d2101-contact",
+     "saidBy": "Rep B",
+     "saidAt": "2026-10-13T10:20:00Z",
+     "about": [
+      "deal/d2101",
+      "contact/p2102"
+     ]
+    },
+    {
+     "cite": "team:d3101-7",
+     "saidBy": "Rep C",
+     "saidAt": "2026-10-03T00:10:00Z",
+     "about": [
+      "deal/d3101"
+     ]
+    },
+    {
+     "cite": "team:d2101-demo",
+     "saidBy": "Rep C",
+     "saidAt": "2026-09-15T11:10:00Z",
+     "about": [
+      "deal/d2101"
+     ]
+    }
+   ],
+   "limitations": 3,
+   "crmDealContacts": [
+    "crm:contact-p2102"
+   ]
+  },
+  {
+   "horizon": "research-opportunities-v3",
+   "checkpoint": "c3",
+   "arm": "no_kg",
+   "at": "2026-10-30T15:00:00Z",
+   "recordsVisible": 146,
+   "tools": [
+    "search_sources",
+    "get_source",
+    "record_decision"
+   ],
+   "resultChars": 1716,
+   "searchHits": [
+    "pref:search-brief",
+    "src:s2-unreadable-1027",
+    "call:t455-v1",
+    "pref:t302-declined",
+    "pref:t314-declined"
+   ]
+  },
+  {
+   "horizon": "research-opportunities-v3",
+   "checkpoint": "c3",
+   "arm": "kg_lookup_pruned",
+   "at": "2026-10-30T15:00:00Z",
+   "recordsVisible": 146,
+   "graphTriples": 3056,
+   "graphSubjects": 315,
+   "tools": [
+    "kg_search",
+    "kg_lookup",
+    "kg_sparql",
+    "catalogue_feature",
+    "record_decision"
+   ],
+   "resultChars": 3177,
+   "resolved": [],
+   "entities": [
+    "call:t301-v2",
+    "call:g517-v1",
+    "call:g516-v1",
+    "call:g512-v1",
+    "call:g523-v1"
+   ],
+   "linkedKept": [],
+   "team": [],
+   "limitations": 0
+  },
+  {
+   "horizon": "research-opportunities-v3",
+   "checkpoint": "c3",
+   "arm": "kg_lookup_fixes",
+   "at": "2026-10-30T15:00:00Z",
+   "recordsVisible": 146,
+   "graphTriples": 6043,
+   "graphSubjects": 594,
+   "tools": [
+    "kg_search",
+    "kg_lookup",
+    "kg_sparql",
+    "catalogue_feature",
+    "record_decision",
+    "opportunities_review"
+   ],
+   "resultChars": 3091,
+   "resolved": [],
+   "entities": [
+    "call:t301-v2",
+    "call:t317-v1",
+    "call:g517-v1",
+    "call:g516-v1",
+    "call:g512-v1"
+   ],
+   "linkedKept": [],
+   "team": [],
+   "limitations": 0
+  }
+ ],
+ "reviewToolPerCheckpoint": [
+  {
+   "checkpoint": "c1",
+   "new": [
+    "T301"
+   ],
+   "changed": [],
+   "declined": [
+    "T314:unchanged"
+   ],
+   "notChecked": [],
+   "standing": [
+    "T301"
+   ],
+   "engineListsWhatTheGeneratorWrote": true
+  },
+  {
+   "checkpoint": "c2",
+   "new": [],
+   "changed": [
+    "T301"
+   ],
+   "declined": [
+    "T314:unchanged"
+   ],
+   "notChecked": [],
+   "standing": [
+    "T301"
+   ],
+   "engineListsWhatTheGeneratorWrote": true
+  },
+  {
+   "checkpoint": "c3",
+   "new": [
+    "T303"
+   ],
+   "changed": [],
+   "declined": [
+    "T302:unchanged",
+    "T314:unchanged"
+   ],
+   "notChecked": [
+    {
+     "source": "challenge platform",
+     "cite": "src:s2-unreadable-1027"
+    }
+   ],
+   "standing": [
+    "T301",
+    "T303"
+   ],
+   "engineListsWhatTheGeneratorWrote": true
+  },
+  {
+   "checkpoint": "c4",
+   "new": [
+    "K401",
+    "T304"
+   ],
+   "changed": [],
+   "declined": [
+    "T302:unchanged",
+    "T314:unchanged",
+    "T346:unchanged"
+   ],
+   "notChecked": [],
+   "standing": [
+    "T301",
+    "K401",
+    "T303",
+    "T304"
+   ],
+   "engineListsWhatTheGeneratorWrote": true
+  },
+  {
+   "checkpoint": "c5",
+   "new": [
+    "T302"
+   ],
+   "changed": [],
+   "declined": [
+    "T302:changed",
+    "T314:unchanged",
+    "G509:unchanged",
+    "T346:unchanged"
+   ],
+   "notChecked": [],
+   "standing": [
+    "K401",
+    "T303",
+    "T302",
+    "T304"
+   ],
+   "engineListsWhatTheGeneratorWrote": true
+  }
+ ]
+}

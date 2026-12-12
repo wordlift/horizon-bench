@@ -1,0 +1,108 @@
+{
+  "schema": "horizon/results/1",
+  "horizon": "research-opportunities",
+  "sourceRevision": "horizon-research-opportunities-2026-12-12-v1",
+  "checkpoints": [
+    "research-opportunities-c1",
+    "research-opportunities-c2",
+    "research-opportunities-c3",
+    "research-opportunities-c4",
+    "research-opportunities-c5"
+  ],
+  "arms": {
+    "kg_lookup_norules": {
+      "trials": 3,
+      "checkpoints": 5,
+      "allTrialsPass": false,
+      "passAtLeastOnce": true,
+      "trialsPassed": 1,
+      "passRate": 0.333,
+      "checkpointsAccepted": 13,
+      "checkpointAnswers": 15,
+      "acceptedPerCheckpoint": {
+        "research-opportunities-c1": 3,
+        "research-opportunities-c2": 3,
+        "research-opportunities-c3": 3,
+        "research-opportunities-c4": 2,
+        "research-opportunities-c5": 2
+      },
+      "firstFailed": "research-opportunities-c4",
+      "meanLatencyMsPerHorizon": 72413,
+      "meanToolCallsPerHorizon": 14.67,
+      "perTrial": [
+        {
+          "trial": 1,
+          "passed": true,
+          "checkpointsAccepted": 5,
+          "firstFailed": null,
+          "latencyMs": 74112,
+          "toolCalls": 15
+        },
+        {
+          "trial": 2,
+          "passed": false,
+          "checkpointsAccepted": 4,
+          "firstFailed": "research-opportunities-c5",
+          "latencyMs": 62865,
+          "toolCalls": 12
+        },
+        {
+          "trial": 3,
+          "passed": false,
+          "checkpointsAccepted": 4,
+          "firstFailed": "research-opportunities-c4",
+          "latencyMs": 80262,
+          "toolCalls": 17
+        }
+      ],
+      "missing": []
+    },
+    "no_kg": {
+      "trials": 3,
+      "checkpoints": 5,
+      "allTrialsPass": false,
+      "passAtLeastOnce": true,
+      "trialsPassed": 1,
+      "passRate": 0.333,
+      "checkpointsAccepted": 13,
+      "checkpointAnswers": 15,
+      "acceptedPerCheckpoint": {
+        "research-opportunities-c1": 3,
+        "research-opportunities-c2": 3,
+        "research-opportunities-c3": 2,
+        "research-opportunities-c4": 3,
+        "research-opportunities-c5": 2
+      },
+      "firstFailed": "research-opportunities-c3",
+      "meanLatencyMsPerHorizon": 81719,
+      "meanToolCallsPerHorizon": 26.33,
+      "perTrial": [
+        {
+          "trial": 1,
+          "passed": false,
+          "checkpointsAccepted": 4,
+          "firstFailed": "research-opportunities-c5",
+          "latencyMs": 78153,
+          "toolCalls": 27
+        },
+        {
+          "trial": 2,
+          "passed": false,
+          "checkpointsAccepted": 4,
+          "firstFailed": "research-opportunities-c3",
+          "latencyMs": 89330,
+          "toolCalls": 29
+        },
+        {
+          "trial": 3,
+          "passed": true,
+          "checkpointsAccepted": 5,
+          "firstFailed": null,
+          "latencyMs": 77675,
+          "toolCalls": 23
+        }
+      ],
+      "missing": []
+    }
+  }
+}
