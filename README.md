@@ -48,7 +48,7 @@ No model judges whether an answer is right.
 3. **The extra-citations reading.** The same score when an answer may cite more records than the gold lists, as long as every gold record is cited and every cited record is a valid record of the run. It is reported next to the strict figure, never instead of it.
 4. **Agreement at 90% or no claim.** The two readings are scored separately. If the two readers reach the same decision on fewer than 90% of the answers of a horizon, we make no claim from that horizon's strict figures.
 
-In our runs the two readers were separate model sessions, not people. See "What this does not show".
+In our runs the two readers were separate model sessions, not people. One person then scored 16 of the answers by hand. See "What this does not show".
 
 ## Pre-registration
 
@@ -159,7 +159,7 @@ Iteration 16 wrote no agreement file; its note gives the count (11 of 36 deal an
 - **Not a rate.** Three trials per arm. A difference of one or two answers can be chance.
 - **Not real data.** Every record is fictional and generated. Real records are messier.
 - **Not the writer of the state.** The review state of the research scenario is true and complete by construction. Nothing here tests whether an assistant would write that state correctly, or what one wrong review does to the next.
-- **Not human judgement.** The two readers were model sessions following written rules. Their agreement shows the rules can be applied the same way twice; it does not show a person would decide the same.
+- **Not human judgement.** The two readers were model sessions following written rules. Their agreement shows the rules can be applied the same way twice; it does not show a person would decide the same. One person scored 16 answers by hand, without seeing the readers' decisions or the arm, and agreed with them on the facts in all 16; on 3 of them the person accepted an answer the strict rule rejects for an extra citation. A check of 16 is a start, not a validation.
 - **Not a fair fight in every detail.** The keyword arm gets the earlier turns of the conversation as records. The memory arms do not: by design, a direct message is not kept in team memory. A real conversation thread would have its earlier turns in front of the assistant.
 - **Not a comparison of memory systems.** One graph server, one lookup design, ours.
 - **Not independent.** We built the scenarios, the rules, the arms and the system under test.
