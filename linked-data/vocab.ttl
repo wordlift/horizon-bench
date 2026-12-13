@@ -1,0 +1,99 @@
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix hv: <https://huggingface.co/datasets/WordLift/horizon-bench/resolve/main/linked-data/vocab.ttl#> .
+
+# The benchmark's own terms, listed so that each one resolves. They name what a record states; they carry no axioms.
+# The research scenario also uses the ontology in research-design/ontology.ttl.
+
+hv:CatalogueRelease a rdfs:Class ; rdfs:label "catalogue release" .
+hv:Company a rdfs:Class ; rdfs:label "company" .
+hv:Deal a rdfs:Class ; rdfs:label "deal" .
+hv:Decision a rdfs:Class ; rdfs:label "decision" .
+hv:Draft a rdfs:Class ; rdfs:label "draft" .
+hv:Email a rdfs:Class ; rdfs:label "email" .
+hv:Meeting a rdfs:Class ; rdfs:label "meeting" .
+hv:Note a rdfs:Class ; rdfs:label "note" .
+hv:Notice a rdfs:Class ; rdfs:label "notice" .
+hv:Policy a rdfs:Class ; rdfs:label "policy" .
+hv:Preference a rdfs:Class ; rdfs:label "preference" .
+hv:SourceRead a rdfs:Class ; rdfs:label "source read" .
+hv:SourceRecord a rdfs:Class ; rdfs:label "source record" .
+
+hv:aboutDeal a rdf:Property ; rdfs:label "about deal" .
+hv:approvalMentioned a rdf:Property ; rdfs:label "approval mentioned" .
+hv:attemptedOn a rdf:Property ; rdfs:label "attempted on" .
+hv:budgetDiscussedEur a rdf:Property ; rdfs:label "budget discussed eur" .
+hv:budgetEur a rdf:Property ; rdfs:label "budget eur" .
+hv:budgetNotCommittedByThen a rdf:Property ; rdfs:label "budget not committed by then" .
+hv:buyer a rdf:Property ; rdfs:label "buyer" .
+hv:catalogueRelease a rdf:Property ; rdfs:label "catalogue release" .
+hv:changed a rdf:Property ; rdfs:label "changed" .
+hv:company a rdf:Property ; rdfs:label "company" .
+hv:companyName a rdf:Property ; rdfs:label "company name" .
+hv:customer a rdf:Property ; rdfs:label "customer" .
+hv:deadline a rdf:Property ; rdfs:label "deadline" .
+hv:deal a rdf:Property ; rdfs:label "deal" .
+hv:dealStage a rdf:Property ; rdfs:label "deal stage" .
+hv:decisionFor a rdf:Property ; rdfs:label "decision for" .
+hv:declinedOn a rdf:Property ; rdfs:label "declined on" .
+hv:discount a rdf:Property ; rdfs:label "discount" .
+hv:domain a rdf:Property ; rdfs:label "domain" .
+hv:draftOnReplacedRelease a rdf:Property ; rdfs:label "draft on replaced release" .
+hv:draftedOn a rdf:Property ; rdfs:label "drafted on" .
+hv:dueOn a rdf:Property ; rdfs:label "due on" .
+hv:fiscalYearEnd a rdf:Property ; rdfs:label "fiscal year end" .
+hv:from a rdf:Property ; rdfs:label "from" .
+hv:grantEur a rdf:Property ; rdfs:label "grant eur" .
+hv:languages a rdf:Property ; rdfs:label "languages" .
+hv:lastSuccessfulRead a rdf:Property ; rdfs:label "last successful read" .
+hv:linkedTo a rdf:Property ; rdfs:label "linked to" .
+hv:meetingDate a rdf:Property ; rdfs:label "meeting date" .
+hv:minBudgetOrPrizeEur a rdf:Property ; rdfs:label "min budget or prize eur" .
+hv:notedOn a rdf:Property ; rdfs:label "noted on" .
+hv:notesBy a rdf:Property ; rdfs:label "notes by" .
+hv:notice a rdf:Property ; rdfs:label "notice" .
+hv:noticeSays a rdf:Property ; rdfs:label "notice says" .
+hv:onboarding a rdf:Property ; rdfs:label "onboarding" .
+hv:openTo a rdf:Property ; rdfs:label "open to" .
+hv:otherChanges a rdf:Property ; rdfs:label "other changes" .
+hv:owner a rdf:Property ; rdfs:label "owner" .
+hv:plan a rdf:Property ; rdfs:label "plan" .
+hv:planOfInterest a rdf:Property ; rdfs:label "plan of interest" .
+hv:priceListRow a rdf:Property ; rdfs:label "price list row" .
+hv:prizeEur a rdf:Property ; rdfs:label "prize eur" .
+hv:prohibits a rdf:Property ; rdfs:label "prohibits" .
+hv:proposedAgain a rdf:Property ; rdfs:label "proposed again" .
+hv:proposedSigningDate a rdf:Property ; rdfs:label "proposed signing date" .
+hv:quoteUses a rdf:Property ; rdfs:label "quote uses" .
+hv:readOn a rdf:Property ; rdfs:label "read on" .
+hv:readable a rdf:Property ; rdfs:label "readable" .
+hv:reason a rdf:Property ; rdfs:label "reason" .
+hv:recordOnlyAfter a rdf:Property ; rdfs:label "record only after" .
+hv:recordedAfter a rdf:Property ; rdfs:label "recorded after" .
+hv:releasedOn a rdf:Property ; rdfs:label "released on" .
+hv:rep a rdf:Property ; rdfs:label "rep" .
+hv:repeatOutsideConversation a rdf:Property ; rdfs:label "repeat outside conversation" .
+hv:replaces a rdf:Property ; rdfs:label "replaces" .
+hv:sent a rdf:Property ; rdfs:label "sent" .
+hv:sentOn a rdf:Property ; rdfs:label "sent on" .
+hv:sentTo a rdf:Property ; rdfs:label "sent to" .
+hv:signBy a rdf:Property ; rdfs:label "sign by" .
+hv:signoffBy a rdf:Property ; rdfs:label "signoff by" .
+hv:signoffNameRecorded a rdf:Property ; rdfs:label "signoff name recorded" .
+hv:since a rdf:Property ; rdfs:label "since" .
+hv:site a rdf:Property ; rdfs:label "site" .
+hv:source a rdf:Property ; rdfs:label "source" .
+hv:sourceKind a rdf:Property ; rdfs:label "source kind" .
+hv:sourceRevision a rdf:Property ; rdfs:label "source revision" .
+hv:sourceSystem a rdf:Property ; rdfs:label "source system" .
+hv:stageSince a rdf:Property ; rdfs:label "stage since" .
+hv:statedBy a rdf:Property ; rdfs:label "stated by" .
+hv:statedOn a rdf:Property ; rdfs:label "stated on" .
+hv:taskFor a rdf:Property ; rdfs:label "task for" .
+hv:title a rdf:Property ; rdfs:label "title" .
+hv:topics a rdf:Property ; rdfs:label "topics" .
+hv:version a rdf:Property ; rdfs:label "version" .
+hv:versionDate a rdf:Property ; rdfs:label "version date" .
+hv:websites a rdf:Property ; rdfs:label "websites" .
+hv:whenSilentOnWhoMayApply a rdf:Property ; rdfs:label "when silent on who may apply" .
+hv:withdrawn a rdf:Property ; rdfs:label "withdrawn" .

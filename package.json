@@ -9,7 +9,8 @@
   "scripts": {
     "test": "node --test",
     "example": "node examples/run-example.mjs",
-    "check": "node harness/horizon-generate.mjs --check && node harness/horizon-generate-18.mjs --check && node scripts/readme.mjs --check",
-    "readme": "node scripts/readme.mjs --write"
+    "check": "node harness/horizon-generate.mjs --check && node harness/horizon-generate-18.mjs --check && node scripts/readme.mjs --check && node scripts/linked-data.mjs --check",
+    "readme": "node scripts/readme.mjs --write",
+    "linked-data": "node scripts/linked-data.mjs --write"
   }
 }

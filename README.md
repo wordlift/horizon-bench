@@ -223,6 +223,8 @@ harness/                   driver, runner, tools per arm, carry-forward, blind p
 harness/vendor/            three functions copied from production code (below)
 scoring/                   the strict scorer; the BM25 ranker of the keyword arm
 research-design/           ontology, shapes and the five review queries of the research scenario
+linked-data/               the two latest worlds as a graph, in JSON-LD and N-Triples (scripts/linked-data.mjs)
+huggingface/               the card of the dataset published on Hugging Face (scripts/hf-dataset.mjs assembles it)
 examples/                  twelve hand-written answers, two readings, the offline pipeline
 history/                   the pre-registration notes and the result summaries
 docs/INTERFACE.md          what a checkpoint gives, what an arm must provide

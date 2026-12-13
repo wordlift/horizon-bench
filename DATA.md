@@ -8,6 +8,7 @@ What is here:
 | --- | --- |
 | `scenarios/horizons/` | The worlds: records with a time, the facts a graph would admit from each record, the checkpoints and their questions, the annotation conventions of each scenario. |
 | `gold/horizons/` | The expected answer of every checkpoint: facets, expected values, the records that support each, required and forbidden next actions. |
+| `linked-data/` | The two latest worlds as the graph a memory reads at the last checkpoint, in JSON-LD and N-Triples. Generated from the scenarios; every fact points back to its record. |
 | `harness/annotation-guide.json` | The rules every annotator gets. |
 | `examples/` | Twelve answers and two readings **written by hand** to show the pipeline. They are not model outputs. |
 | `history/results/` | Summaries of our runs: counts, ids of checkpoints and arms, tool calls, cost. No answer text. |

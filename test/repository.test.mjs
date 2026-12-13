@@ -46,13 +46,13 @@ const FORBIDDEN = [
   [/[A-Za-z0-9._-]+@(?![a-z0-9.-]*\.example\b)[a-z0-9-]+\.[a-z]{2,}/, 'an email address that is not fictional'],
   [/\b[UCDW]0(?!EXAMPLE)[0-9A-Z]{8,}\b/, 'a chat identifier'],
   [/\b(AIza[0-9A-Za-z_-]{20,}|sk-[A-Za-z0-9]{20,}|xox[abp]-[A-Za-z0-9-]+|gh[pous]_[A-Za-z0-9]{20,})/, 'a key'],
-  [/github\.com\/|\.internal\b|ts\.net\b|ngrok/i, 'a private host or repository'],
+  [/github\.com\/(?!wordlift\/horizon-bench\b)|\.internal\b|ts\.net\b|ngrok/i, 'a private host or repository'],
   [/\bowner (said|asked|agreed|decided)|\(Owner,/i, 'a decision attributed to a person'],
 ];
 // Public service endpoints the code calls, and namespaces: the only hosts allowed.
 const HOSTS = /https?:\/\/([a-z0-9.-]+)/gi;
 const ALLOWED_HOSTS = new Set(['127.0.0.1', 'example.org', 'schema.org', 'www.w3.org', 'purl.org', 'api.wordlift.io', 'wordlift.io', 'wogra.ph', 'generativelanguage.googleapis.com',
-  'api.openai.com', 'www.wikidata.org', 'datashapes.org', 'ns.adobe.com']);
+  'api.openai.com', 'www.wikidata.org', 'datashapes.org', 'ns.adobe.com', 'huggingface.co', 'github.com']);
 
 test('nothing private is in the repository', () => {
   for (const [path, text] of ALL) {
