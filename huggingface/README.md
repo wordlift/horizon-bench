@@ -29,7 +29,7 @@ Horizon is a small benchmark from [WordLift](https://wordlift.io), the agentic m
 
 **Every record is fictional and generated.** Companies, people, deals, prices, notices and dates were written for the benchmark. Nothing comes from a CRM, a mailbox or a public portal.
 
-The code that runs the benchmark is at https://github.com/wordlift/horizon-bench.
+The code that runs the benchmark is at https://github.com/wordlift/horizon-bench. The blog post that introduces it: [wor.ai/horizon](https://wor.ai/horizon).
 
 ## WordLift: the agentic memory layer for AI
 

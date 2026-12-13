@@ -51,7 +51,7 @@ const FORBIDDEN = [
 ];
 // Public service endpoints the code calls, and namespaces: the only hosts allowed.
 const HOSTS = /https?:\/\/([a-z0-9.-]+)/gi;
-const ALLOWED_HOSTS = new Set(['127.0.0.1', 'example.org', 'schema.org', 'www.w3.org', 'purl.org', 'api.wordlift.io', 'wordlift.io', 'wogra.ph', 'generativelanguage.googleapis.com',
+const ALLOWED_HOSTS = new Set(['127.0.0.1', 'example.org', 'schema.org', 'www.w3.org', 'purl.org', 'api.wordlift.io', 'wordlift.io', 'wogra.ph', 'wor.ai', 'generativelanguage.googleapis.com',
   'api.openai.com', 'www.wikidata.org', 'datashapes.org', 'ns.adobe.com', 'huggingface.co', 'github.com']);
 
 test('nothing private is in the repository', () => {
