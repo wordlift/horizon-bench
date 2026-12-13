@@ -2,7 +2,7 @@
 
 **Status: early release.** Code under MIT, data and text under CC BY 4.0 ([LICENSING.md](LICENSING.md)). All data is fictional ([DATA.md](DATA.md)).
 
-Horizon is a small benchmark from WordLift. It was built to test the memory of a sales assistant we run in production, on our own use cases. We publish the scenarios, the rules, the code and the results, including the rounds where memory lost.
+Horizon is a small benchmark from [WordLift](https://wordlift.io), the agentic memory layer for AI. The data, also as linked data, is on [Hugging Face](https://huggingface.co/datasets/WordLift/horizon-bench). It was built to test the memory of a sales assistant we run in production, on our own use cases. We publish the scenarios, the rules, the code and the results, including the rounds where memory lost.
 
 ## The question
 

@@ -25,11 +25,22 @@ configs:
 
 # Horizon: does an assistant's memory hold over a quarter of work
 
-Horizon is a small benchmark from WordLift. It follows the same person through many weeks of the same job and asks, at each check-in, whether an AI assistant still answers correctly, with the right sources. It compares a memory kept as a knowledge graph with a plain keyword search over the same records.
+Horizon is a small benchmark from [WordLift](https://wordlift.io), the agentic memory layer for AI. It follows the same person through many weeks of the same job and asks, at each check-in, whether an AI assistant still answers correctly, with the right sources. It compares a memory kept as a knowledge graph with a plain keyword search over the same records.
 
 **Every record is fictional and generated.** Companies, people, deals, prices, notices and dates were written for the benchmark. Nothing comes from a CRM, a mailbox or a public portal.
 
 The code that runs the benchmark is at https://github.com/wordlift/horizon-bench.
+
+## WordLift: the agentic memory layer for AI
+
+WordLift builds the memory that AI agents work from: a governed knowledge graph, not a pile of snippets.
+
+- **Canonical.** One entity for each client, person, deal or product, shared by every agent.
+- **Resolvable.** Every entity has a persistent identifier that can be looked up.
+- **Linked.** Entities connect to each other and to the open web of data.
+- **Governed.** Every fact keeps its source, and rules decide what may enter the memory.
+
+Horizon is how we test that layer on our own use cases. It measures the memory, the read designed on top of it and the rules that guard it, on the same model with and without them. The linked data in this dataset is that memory, published so that anyone can load it and ask it questions.
 
 ## What is here
 
